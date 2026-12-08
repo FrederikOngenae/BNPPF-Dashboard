@@ -1,665 +1,761 @@
 {
   "project": "MyGuide",
-  "updated": "2026-11-27",
-  "locked": true,
-  "baseWeight": 2,
+  "updated": "2026-12-08",
+  "locked": false,
   "slideWeighting": true,
   "designProposalSlides": 20,
-  "chapters": [
-    "Welkom bij {tier}",
-    "Advies op maat",
-    "6 kernvragen",
-    "MyDebrief",
-    "Documentenbibliotheek"
-  ],
-  "segments": [
-    "Private",
-    "Priority",
-    "Wealth Management"
-  ],
-  "segmentLabels": {
-    "Private": "Private banking",
-    "Priority": "Priority banking",
-    "Wealth Management": "Wealth Management"
-  },
-  "audiences": [
-    "Individual",
-    "Professional"
-  ],
+  "baseWeight": 2,
   "languages": [
     "NL",
     "FR",
     "EN"
   ],
-  "baseLanguage": "NL",
-  "design": {
-    "Individual|Private": 2,
-    "Professional|Private": 0,
-    "Individual|Priority": 0,
-    "Professional|Priority": 0,
-    "Individual|Wealth Management": 1,
-    "Professional|Wealth Management": 0
-  },
-  "slides": {
-    "Individual|Private": [
-      1,
-      260,
-      0,
-      457,
-      10
-    ],
-    "Professional|Private": [
-      1,
-      0,
-      9,
-      0,
-      5
-    ],
-    "Individual|Priority": [
-      1,
-      263,
-      6,
-      241,
-      5
-    ],
-    "Professional|Priority": [
-      1,
-      1,
-      9,
-      26,
-      5
-    ],
-    "Individual|Wealth Management": [
-      16,
-      230,
-      6,
-      130,
-      5
-    ],
-    "Professional|Wealth Management": [
-      1,
-      230,
-      6,
-      130,
-      5
-    ]
-  },
-  "cells": {
-    "Individual|NL|Private": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 70,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 100,
-        "f1": 2,
-        "f2": 1,
-        "v": false
-      },
-      {
-        "p": 100,
-        "f1": 1,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Individual|FR|Private": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Individual|EN|Private": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Professional|NL|Private": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Professional|FR|Private": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Professional|EN|Private": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Individual|NL|Priority": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Individual|FR|Priority": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Individual|EN|Priority": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Professional|NL|Priority": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Professional|FR|Priority": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Professional|EN|Priority": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Individual|NL|Wealth Management": [
-      {
-        "p": 80,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Individual|FR|Wealth Management": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Individual|EN|Wealth Management": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Professional|NL|Wealth Management": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Professional|FR|Wealth Management": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ],
-    "Professional|EN|Wealth Management": [
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      },
-      {
-        "p": 0,
-        "f1": 0,
-        "f2": 0,
-        "v": false
-      }
-    ]
-  }
+  "designStates": [
+    "not started",
+    "draft",
+    "submitted",
+    "approved"
+  ],
+  "modules": [
+    {
+      "name": "Welcome to Private Banking",
+      "bruto": 100,
+      "netto": 0,
+      "design": 0,
+      "base": "NL",
+      "briefing": "Week van 7-dec",
+      "langs": {
+        "NL": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "FR": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "EN": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        }
+      },
+      "subs": []
+    },
+    {
+      "name": "Advies op maat basis (AOM)",
+      "bruto": 60,
+      "netto": 0,
+      "design": 0,
+      "base": "NL",
+      "briefing": "06/08/2026",
+      "langs": {
+        "NL": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "FR": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "EN": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        }
+      },
+      "subs": []
+    },
+    {
+      "name": "AOM - Client Key Questions Private",
+      "bruto": 350,
+      "netto": 0,
+      "design": 0,
+      "base": "NL",
+      "briefing": "",
+      "langs": {
+        "NL": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "FR": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "EN": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        }
+      },
+      "subs": [
+        {
+          "label": "Hoe behoud ik mijn levensstandaard",
+          "netto": 0,
+          "briefing": "Week van 7-dec",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe draag ik mijn vermogen over",
+          "netto": 0,
+          "briefing": "23-Oct",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe organiseer ik mijn dagelijkse werking",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe organiseer ik mijn beleggingsportefeuille",
+          "netto": 0,
+          "briefing": "Week van 7-dec",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe financier ik",
+          "netto": 0,
+          "briefing": "Week van 14-dec",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe bescherm ik",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AOM - Client Key Questions Professional",
+      "bruto": 550,
+      "netto": 0,
+      "design": 0,
+      "base": "NL",
+      "briefing": "",
+      "langs": {
+        "NL": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "FR": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "EN": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        }
+      },
+      "subs": [
+        {
+          "label": "Hoe behoud ik mijn levensstandaard",
+          "netto": 0,
+          "briefing": "Week van 7-dec",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe draag ik mijn vermogen over",
+          "netto": 0,
+          "briefing": "23-Oct",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe organiseer ik mijn dagelijkse werking",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe financier ik de groei van mijn activiteit",
+          "netto": 0,
+          "briefing": "20-Nov",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe organiseer ik mijn beleggingsportefeuille",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe financier ik",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe bescherm ik",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe start ik als ondernemer",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe pluk ik de vruchten van mijn activiteit",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "MyDebrief",
+      "bruto": 456,
+      "netto": 0,
+      "design": 0,
+      "base": "NL",
+      "briefing": "",
+      "langs": {
+        "NL": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "FR": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "EN": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        }
+      },
+      "subs": []
+    },
+    {
+      "name": "Library",
+      "bruto": 32,
+      "netto": 0,
+      "design": 0,
+      "base": "NL",
+      "briefing": "",
+      "langs": {
+        "NL": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "FR": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "EN": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        }
+      },
+      "subs": []
+    }
+  ]
 }

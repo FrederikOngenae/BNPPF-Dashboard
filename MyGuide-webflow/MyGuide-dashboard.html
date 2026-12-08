@@ -108,205 +108,894 @@
   .tile-val small{font-size:14px;font-weight:400;color:var(--ink-2)}
   .tile-sub{font-size:12px;color:var(--ink-2);margin-top:3px}
 
-  /* ---------- filters ---------- */
-  .filters{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:11px 14px;margin-bottom:12px}
-  .fgroup{display:flex;gap:6px;align-items:center}
-  .fgroup>span{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-right:2px}
-  .f{border:1px solid var(--border);background:transparent;color:var(--ink-2);
-     border-radius:999px;padding:4px 11px;font-size:12.5px;font-family:inherit;cursor:pointer}
-  .f:hover{background:var(--grid)}
-  .f[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:550}
 
-  /* ---------- matrix ---------- */
-  .matrix{padding:4px 0 6px;overflow-x:auto}
+  /* ---------- pipeline ---------- */
+  .pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:10px}
+  .pstep{padding:13px 15px 14px}
+  .pstep-lab{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+             display:flex;align-items:center;gap:7px;min-height:30px}
+  .pnum{width:17px;height:17px;border-radius:50%;background:var(--grid);color:var(--ink-2);
+        font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none;letter-spacing:0}
+  .pstep-val{font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin-top:6px}
+  .pstep-val small{font-size:13px;font-weight:400;color:var(--ink-2);margin-left:3px}
+  .minibar{height:5px;border-radius:3px;background:var(--track);margin-top:9px;overflow:hidden}
+  .minibar>i{display:block;height:100%;border-radius:3px;background:var(--fill)}
+
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tile{padding:13px 15px 14px}
+  .tile-lab{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px}
+  .tile-val{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+  .tile-val small{font-size:13px;font-weight:400;color:var(--ink-2)}
+  .tile-sub{font-size:12px;color:var(--ink-2);margin-top:3px}
+
+  /* ---------- module table ---------- */
+  .matrix{padding:2px 0 4px;overflow-x:auto}
   table{border-collapse:collapse;width:100%;min-width:1180px}
-  thead th{font-size:11.5px;font-weight:600;color:var(--ink-2);text-align:left;
-           padding:12px 10px 9px;border-bottom:1px solid var(--grid);vertical-align:bottom}
-  thead th.chap{width:13.8%}
-  thead th .chnum{display:block;color:var(--muted);font-weight:500;font-size:10.5px;letter-spacing:.06em;margin-bottom:2px}
-  thead th.total{text-align:right;width:96px}
+  thead th{font-size:11px;font-weight:600;color:var(--ink-2);text-align:left;
+           padding:11px 9px 8px;border-bottom:1px solid var(--grid);vertical-align:bottom}
+  thead th.n{text-align:right}
+  thead th.c{text-align:center}
   tbody tr{border-bottom:1px solid var(--grid)}
   tbody tr:last-child{border-bottom:none}
-  tbody tr.langrow:hover{background:color-mix(in srgb,var(--grid) 45%,transparent)}
-  td{padding:8px 10px;vertical-align:middle}
+  td{padding:8px 9px;vertical-align:middle;font-size:12.5px}
+  tr.modrow{background:var(--band)}
+  tr.modrow td{padding-top:11px;padding-bottom:11px}
+  tr.subrow:hover{background:color-mix(in srgb,var(--grid) 45%,transparent)}
+  .mname{font-size:13px;font-weight:650}
+  .sname{font-size:12.5px;padding-left:20px;display:flex;align-items:center;gap:7px}
 
-  /* segment band */
-  .segrow td{border:none;background:transparent;padding:20px 10px 7px;font-size:13px;color:var(--ink);font-weight:650}
-  .segrow:first-child td{padding-top:8px}
-  .segrow .rule{display:block;height:2px;background:var(--brand);border-radius:1px;margin-top:6px}
-  .gpct{font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
-
-  /* audience band — carries the slide counts */
-  .audrow{background:var(--band);border-bottom:1px solid var(--grid)}
-  .audrow td{padding:9px 10px}
-  .audrow .aname{font-size:13px;font-weight:650;display:flex;align-items:center;gap:7px}
-  .audrow .ameta{font-size:11.5px;color:var(--muted);margin-top:1px}
-  .slidebox{display:flex;align-items:center;gap:4px;justify-content:flex-start}
-  .slidebox input{
-    width:46px;font-family:inherit;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;
-    text-align:right;padding:3px 5px;border:1px solid var(--axis);border-radius:5px;
-    background:var(--surface);color:var(--ink);
-  }
-  .slidebox input:focus{outline:none;border-color:var(--brand-2)}
-  .slidebox input:disabled{border-color:transparent;background:transparent;color:var(--ink-2)}
-  .slidebox input::-webkit-outer-spin-button,.slidebox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-  .slidebox input[type=number]{-moz-appearance:textfield}
-  .slidebox span{font-size:11px;color:var(--muted)}
-  .dp{display:flex;align-items:center;gap:6px;margin-top:6px}
-  .dplab{font-size:10.5px;color:var(--muted);letter-spacing:.04em}
-  .dpsteps{display:flex;gap:2px;border-radius:5px;outline:none;padding:2px;margin:-2px}
-  .dpsteps:focus-visible{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--brand-2)}
-  .dpstep{
-    width:20px;height:17px;border-radius:3px;background:var(--track);color:var(--muted);
-    font-size:9.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;
-    cursor:pointer;user-select:none;
-  }
-  .dpsteps.locked .dpstep{cursor:default}
-  .dpstep.on{background:var(--fill);color:#fff}
-  .dp.done .dpsteps{box-shadow:inset 0 0 0 2px var(--ring);border-radius:6px}
-  .dpstate{font-size:10.5px;color:var(--muted)}
-  .dpstate.ok{color:var(--fill);font-weight:650}
-  .audtotal{text-align:right;font-size:12.5px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
-  .audtotal small{display:block;font-size:10.5px;font-weight:400;color:var(--muted)}
-
-  /* language rows */
-  .langcell{min-width:200px;padding-left:22px !important}
-  .langname{font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}
-  .langmeta{font-size:11.5px;color:var(--muted);margin-top:1px}
-  .badge{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
-         border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--ink-2)}
-  .badge.src{border-color:var(--brand-2);color:var(--brand-2)}
-
-  .cellwrap{display:flex;flex-direction:column;gap:5px;width:100%}
-  .rowA{display:flex;align-items:center;gap:7px;width:100%}
-  .zones{flex:1 1 auto;min-width:66px;display:flex;gap:2px;cursor:pointer;
-         padding:3px;margin:-3px;border-radius:6px;outline:none}
-  .zones:focus-visible{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--brand-2)}
-  .zones.locked{cursor:default}
-  .zones.full{box-shadow:inset 0 0 0 2px var(--ring)}
-  .z{flex:1 1 0;min-width:0;height:16px;background:var(--track);border-radius:2px;transition:background .12s ease}
+  .zones{display:flex;gap:2px;min-width:88px}
+  .z{flex:1 1 0;height:14px;background:var(--track);border-radius:2px}
   .z:first-child{border-radius:4px 2px 2px 4px}
   .z:last-child{border-radius:2px 4px 4px 2px}
   .z.on{background:var(--fill)}
-  .cellpct{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;
-           width:30px;text-align:right;flex:none}
-  .cellpct.full{color:var(--fill);font-weight:700;font-size:13px}
+  .zwrap{display:flex;align-items:center;gap:7px}
+  .zpct{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;width:30px;text-align:right;flex:none}
+  .zpct.full{color:var(--fill);font-weight:700}
+  .zones.full{box-shadow:inset 0 0 0 2px var(--ring);border-radius:5px;padding:2px;margin:-2px}
 
-  .rowB{display:flex;align-items:center;gap:4px}
-  .fblab{font-size:10.5px;color:var(--muted);letter-spacing:.04em}
-  .pips{display:flex;gap:3px}
-  .pip{width:19px;height:19px;border-radius:5px;font-family:inherit;font-size:10px;font-weight:700;
-       border:1px solid var(--axis);background:transparent;color:var(--muted);
-       cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
-  .pip:hover{border-color:var(--ink-2)}
-  .pip:disabled{cursor:default}
-  .pip.s1{background:var(--review);border-color:var(--review);color:#3d2a00}
-  .pip.s2{background:var(--fill);border-color:var(--fill);color:#fff}
-  .pip.vok{background:var(--valid);border-color:var(--valid);color:var(--valid-ink)}
+  .fbcell{display:flex;align-items:center;gap:6px;min-width:66px}
+  .fbbar{flex:1;height:5px;border-radius:3px;background:var(--track);overflow:hidden;min-width:28px}
+  .fbbar>i{display:block;height:100%;border-radius:3px;background:var(--brand-2)}
+  .fbnum{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;width:26px;text-align:right}
 
-  .totalcell{text-align:right;white-space:nowrap}
-  .totalpct{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
-  .totalbar{height:4px;border-radius:2px;background:var(--track);margin-top:5px;overflow:hidden}
-  .totalbar>i{display:block;height:100%;border-radius:2px;background:var(--fill)}
-  .totalsub{font-size:10.5px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+  .slides{font-variant-numeric:tabular-nums;font-size:12px;text-align:right;white-space:nowrap}
+  .slides b{font-weight:600}
+  .slides small{color:var(--muted);display:block;font-size:10.5px}
 
-  /* ---------- chapter summary ---------- */
-  .chaptbl{padding:2px 0 4px;overflow-x:auto}
-  .chaptbl table{min-width:860px}
-  .chaptbl th,.chaptbl td{padding:11px 14px;border-bottom:1px solid var(--grid);font-size:13px;vertical-align:middle}
-  .chaptbl tr:last-child td{border-bottom:none}
-  .chaptbl th{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
-  .chaptbl th.n,.chaptbl td.n{text-align:right;font-variant-numeric:tabular-nums}
-  .chaptbl .cname{font-weight:550}
-  .chaptbl .cnum{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.07em;text-transform:uppercase}
-  .cbar{height:9px;border-radius:5px;background:var(--track);overflow:hidden;min-width:110px}
-  .cbar>i{display:block;height:100%;border-radius:5px;background:var(--fill)}
+  .dp{display:flex;gap:2px;justify-content:center}
+  .dpstep{width:18px;height:16px;border-radius:3px;background:var(--track);color:var(--muted);
+          font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+  .dpstep.on{background:var(--fill);color:#fff}
+  .dp.done{box-shadow:inset 0 0 0 2px var(--ring);border-radius:5px;padding:2px;margin:-2px}
 
-  /* ---------- legend / actions ---------- */
-  .legend{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:14px}
+  .chk{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+       border-radius:5px;border:1px solid var(--axis);color:transparent;font-size:11px;font-weight:700}
+  .chk.on{background:var(--valid);border-color:var(--valid);color:var(--valid-ink)}
+  .dt{font-size:11.5px;color:var(--ink-2);white-space:nowrap}
+  .dt.soon{color:var(--review);font-weight:650}
+  .dt.past{color:var(--fill);font-weight:650}
+  .dash{color:var(--muted)}
+
+  /* ---------- deadlines ---------- */
+  .dl{padding:4px 0 6px;overflow-x:auto}
+  .dl table{min-width:720px}
+  .dl th,.dl td{padding:10px 14px;border-bottom:1px solid var(--grid);font-size:12.5px}
+  .dl tr:last-child td{border-bottom:none}
+  .dl th{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+  .pill{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+        border-radius:4px;padding:2px 6px;border:1px solid var(--border);color:var(--ink-2)}
+  .pill.deliver{border-color:var(--brand-2);color:var(--brand-2)}
+  .pill.review{border-color:var(--steel);color:var(--steel)}
+
+  .legend{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:12px}
   .lg{display:flex;align-items:center;gap:7px}
-  .lgzones{display:flex;gap:2px}
-  .lgzones i{width:7px;height:13px;border-radius:2px;background:var(--track)}
-  .lgzones i.on{background:var(--fill)}
   .swatch{width:13px;height:13px;border-radius:3px;flex:none}
 
-  .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;align-items:center}
+  .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;align-items:center}
   .btn{font-family:inherit;font-size:13px;padding:8px 14px;border-radius:7px;cursor:pointer;
        border:1px solid var(--border);background:var(--surface);color:var(--ink)}
   .btn:hover{background:var(--grid)}
   .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:550}
   .btn.primary:hover{background:var(--brand-deep)}
-  .dirty{font-size:12.5px;color:var(--taupe);display:none;align-items:center;gap:6px}
-  .dirty.show{display:inline-flex}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--review);flex:none}
   #impMsg{margin-top:11px;font-size:12.5px;line-height:1.55}
   #impMsg .box{border:1px solid var(--border);border-left:3px solid var(--fill);
-               border-radius:6px;padding:9px 13px;background:var(--surface);display:inline-block;max-width:78ch}
+               border-radius:6px;padding:9px 13px;background:var(--surface);display:inline-block;max-width:80ch}
   #impMsg .box.bad{border-left-color:var(--review)}
   #impMsg b{color:var(--ink)}
   #impMsg ul{margin:5px 0 0;padding-left:18px}
-  #impMsg li{margin:1px 0}
 
-  #tableview{display:none;margin-top:14px;padding:4px 0 8px;overflow-x:auto}
-  #tableview.show{display:block}
-  #tableview table{min-width:980px}
-  #tableview th,#tableview td{font-size:12.5px;padding:7px 11px;text-align:left;
-    border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
-  #tableview th{font-weight:600;color:var(--ink-2)}
-  #tableview td.n,#tableview th.n{text-align:right}
-
-  .foot{margin-top:28px;font-size:12px;color:var(--muted);line-height:1.65}
+  .foot{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.65}
   .foot code{background:var(--grid);padding:1px 5px;border-radius:4px;font-size:11.5px;color:var(--ink-2)}
-  @media print{.band-tools,.actions,.filters{display:none}body{background:#fff}}
+  @media print{.band-tools,.actions{display:none}body{background:#fff}}
 
-  /* ---------- embed mode (inside a Webflow iframe) ---------- */
   html.embed body{background:var(--surface)}
   html.embed .wrap{padding-bottom:34px}
-  html.embed #lockBtn,
-  html.embed #dlHtml, html.embed #dlJson, html.embed #upJson, html.embed #fileIn,
-  html.embed #upXlsx, html.embed #xlsxIn, html.embed #impMsg,
-  html.embed .dirty,
-  html.embed .ednote{display:none !important}
-  html.embed #dataSec .sec-head{display:none}
+  html.embed #dataSec .sec-head,html.embed .actions,html.embed #impMsg,html.embed .ednote{display:none !important}
   html.embed #dataSec{margin-top:22px}
   html.embed .foot{margin-top:0}
+
+  tr.langrow td{padding:6px 9px}
+  tr.langrow:hover{background:color-mix(in srgb,var(--grid) 40%,transparent)}
+  .lname{font-size:12px;font-weight:600;padding-left:40px;display:flex;align-items:center;gap:6px;color:var(--ink-2)}
+  .basetag{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+           border:1px solid var(--brand-2);color:var(--brand-2);border-radius:4px;padding:1px 4px}
+  .basenote{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .langtag{font-size:9.5px;font-weight:700;letter-spacing:.05em;border:1px solid var(--border);
+           border-radius:4px;padding:1px 5px;color:var(--ink-2)}
+
+  .filters{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:10px 14px;margin-bottom:11px}
+  .fgroup{display:flex;gap:6px;align-items:center}
+  .fgroup>span{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-right:2px}
+  #langFilter{display:flex;gap:6px}
+  .f{border:1px solid var(--border);background:transparent;color:var(--ink-2);
+     border-radius:999px;padding:4px 13px;font-size:12.5px;font-family:inherit;cursor:pointer;font-weight:550}
+  .f:hover{background:var(--grid)}
+  .f[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
 </style>
 </head>
 <body>
-
 <script id="myguide-data" type="application/json">
 {
   "project": "MyGuide",
-  "updated": "2026-08-18",
+  "updated": "2026-12-08",
   "locked": false,
-  "baseWeight": 2,
   "slideWeighting": true,
   "designProposalSlides": 20,
-  "excludedChapters": [3],
-  "segmentEffort": {
-    "Private": 1,
-    "Priority": 0.33,
-    "Wealth Management": 1
-  },
-  "chapters": [
-    "Welkom bij {tier}",
-    "Advies op maat",
-    "6 kernvragen",
-    "MyDebrief",
-    "Documentenbibliotheek"
+  "baseWeight": 2,
+  "languages": [
+    "NL",
+    "FR",
+    "EN"
   ],
-  "segments": ["Private", "Priority", "Wealth Management"],
-  "segmentLabels": {
-    "Private": "Private banking",
-    "Priority": "Priority banking",
-    "Wealth Management": "Wealth Management"
-  },
-  "audiences": ["Individual", "Professional"],
-  "languages": ["NL", "FR", "EN"],
-  "baseLanguage": "NL",
-  "design": {},
-  "slides": {},
-  "cells": {}
+  "designStates": [
+    "not started",
+    "draft",
+    "submitted",
+    "approved"
+  ],
+  "modules": [
+    {
+      "name": "Welcome to Private Banking",
+      "bruto": 100,
+      "netto": 0,
+      "design": 0,
+      "base": "NL",
+      "briefing": "Week van 7-dec",
+      "langs": {
+        "NL": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "FR": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "EN": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        }
+      },
+      "subs": []
+    },
+    {
+      "name": "Advies op maat basis (AOM)",
+      "bruto": 60,
+      "netto": 0,
+      "design": 0,
+      "base": "NL",
+      "briefing": "06/08/2026",
+      "langs": {
+        "NL": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "FR": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "EN": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        }
+      },
+      "subs": []
+    },
+    {
+      "name": "AOM - Client Key Questions Private",
+      "bruto": 350,
+      "netto": 0,
+      "design": 0,
+      "base": "NL",
+      "briefing": "",
+      "langs": {
+        "NL": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "FR": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "EN": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        }
+      },
+      "subs": [
+        {
+          "label": "Hoe behoud ik mijn levensstandaard",
+          "netto": 0,
+          "briefing": "Week van 7-dec",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe draag ik mijn vermogen over",
+          "netto": 0,
+          "briefing": "23-Oct",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe organiseer ik mijn dagelijkse werking",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe organiseer ik mijn beleggingsportefeuille",
+          "netto": 0,
+          "briefing": "Week van 7-dec",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe financier ik",
+          "netto": 0,
+          "briefing": "Week van 14-dec",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe bescherm ik",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AOM - Client Key Questions Professional",
+      "bruto": 550,
+      "netto": 0,
+      "design": 0,
+      "base": "NL",
+      "briefing": "",
+      "langs": {
+        "NL": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "FR": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "EN": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        }
+      },
+      "subs": [
+        {
+          "label": "Hoe behoud ik mijn levensstandaard",
+          "netto": 0,
+          "briefing": "Week van 7-dec",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe draag ik mijn vermogen over",
+          "netto": 0,
+          "briefing": "23-Oct",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe organiseer ik mijn dagelijkse werking",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe financier ik de groei van mijn activiteit",
+          "netto": 0,
+          "briefing": "20-Nov",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe organiseer ik mijn beleggingsportefeuille",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe financier ik",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe bescherm ik",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe start ik als ondernemer",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        },
+        {
+          "label": "Hoe pluk ik de vruchten van mijn activiteit",
+          "netto": 0,
+          "briefing": "",
+          "langs": {
+            "NL": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "EN": {
+              "pct": 0,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "",
+              "review": "",
+              "compliance": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "MyDebrief",
+      "bruto": 456,
+      "netto": 0,
+      "design": 0,
+      "base": "NL",
+      "briefing": "",
+      "langs": {
+        "NL": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "FR": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "EN": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        }
+      },
+      "subs": []
+    },
+    {
+      "name": "Library",
+      "bruto": 32,
+      "netto": 0,
+      "design": 0,
+      "base": "NL",
+      "briefing": "",
+      "langs": {
+        "NL": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "FR": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        },
+        "EN": {
+          "pct": 0,
+          "fb1": 0,
+          "fb2": 0,
+          "final": false,
+          "delivery": "",
+          "review": "",
+          "compliance": false
+        }
+      },
+      "subs": []
+    }
+  ]
 }
 </script>
 
@@ -315,15 +1004,13 @@
     <div class="band-top">
       <div>
         <h1>MyGuide <span class="lower">— production progress</span></h1>
-        <p class="band-sub">Structured by segment › audience › language. Slide counts are set once per audience — they are identical across NL, FR and EN. The NL decks are the base versions all other languages derive from. All percentages are weighted, and chapters listed as excluded are left out entirely; the method is explained in the notes at the bottom.</p>
+        <p class="band-sub">Module by module, with the Advies-op-maat key questions broken out per subsection, each in three language versions. Percentages are weighted by net slide count, and the base version counts double. The Excel workbook is the master record; this page reads it.</p>
       </div>
       <div class="band-tools">
-        <button class="chipbtn" id="swBtn" aria-pressed="true" title="Weight each chapter by its slide count">⚖ <span>Slide-weighted</span></button>
-        <button class="chipbtn" id="lockBtn" aria-pressed="false" title="Lock editing (client view)">🔓 <span>Editing on</span></button>
+        <button class="chipbtn" id="wBtn" aria-pressed="true" title="Weight by net slide count">⚖ <span>Slide-weighted</span></button>
         <button class="chipbtn" id="themeBtn" title="Light / dark">◐ <span>Dark</span></button>
       </div>
     </div>
-
     <div class="hero">
       <div>
         <div class="hero-lab">Weighted progress</div>
@@ -334,9 +1021,9 @@
         <div class="herobar-scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
       </div>
       <div class="hero-meta">
-        <div><b id="doneCount">0</b> of <b id="chapTotal">—</b> chapters at 100%</div>
-        <div><b id="dpCount">0</b> design proposals approved · <b id="valCount">0</b> client-validated</div>
-        <div><b id="slideCount">—</b> slides across <b id="deckTotal">—</b> decks</div>
+        <div><b id="doneCount">0</b> of <b id="rowTotal">—</b> deliverables at 100%</div>
+        <div><b id="dpCount">0</b> design proposals approved · <b id="compCount">0</b> compliance-validated</div>
+        <div><b id="slideCount">—</b> net slides · <span id="brutoCount">—</span> gross · <span id="langCount">3</span> language versions</div>
         <div style="opacity:.72">updated <span id="updStamp">—</span></div>
       </div>
     </div>
@@ -351,45 +1038,50 @@
   </section>
 
   <section>
-    <div class="sec-head"><h2>Progress by dimension</h2><span class="sec-note" id="wNote2">weighted average — see the notes under Data</span></div>
+    <div class="sec-head"><h2>At a glance</h2><span class="sec-note">net slides are what actually gets built</span></div>
     <div class="tiles" id="tiles"></div>
   </section>
 
   <section>
     <div class="sec-head">
-      <h2>All decks — chapter by chapter</h2>
-      <span class="sec-note" id="matrixNote">click a zone to set progress · click 1 / 2 / ✓ for feedback and validation · slide counts sit on the audience row</span>
+      <h2>Modules</h2>
+      <span class="sec-note" id="modNote">subsections roll up into their module</span>
     </div>
     <div class="card filters">
-      <div class="fgroup"><span>Segment</span><div id="fSeg"></div></div>
-      <div class="fgroup"><span>Audience</span><div id="fAud"></div></div>
-      <div class="fgroup"><span>Language</span><div id="fLang"></div></div>
+      <div class="fgroup"><span>Language</span><div id="langFilter"></div></div>
+      <span class="sec-note" id="filterNote"></span>
     </div>
     <div class="card matrix">
       <table>
-        <thead><tr id="matHead"></tr></thead>
-        <tbody id="matBody"></tbody>
+        <thead><tr>
+          <th style="min-width:300px">Module · subsection</th>
+          <th class="n">Slides</th>
+          <th class="c">Design</th>
+          <th style="min-width:140px">% klaar</th>
+          <th class="c">FB 1</th>
+          <th class="c">FB 2</th>
+          <th class="c">Final</th>
+          <th>Briefing</th>
+          <th>Delivery</th>
+          <th>Review</th>
+          <th class="c">Compl.</th>
+        </tr></thead>
+        <tbody id="modBody"></tbody>
       </table>
     </div>
     <div class="legend">
-      <div class="lg"><span class="lgzones"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> 10 zones = 10% each (shown: 30%)</div>
-      <div class="lg"><span class="swatch" style="background:var(--fill)"></span> production progress</div>
-      <div class="lg"><span class="swatch" style="box-shadow:inset 0 0 0 2px var(--ring);background:var(--fill)"></span> ✓ complete (outlined)</div>
-      <div class="lg"><span class="pip s1" style="cursor:default">1</span><span class="pip s2" style="cursor:default">2</span> feedback round — amber = in review, green = processed</div>
-      <div class="lg"><span class="pip vok" style="cursor:default">✓</span> validated by client</div>
-      <div class="lg"><span class="badge src">base</span> master version other languages derive from</div>
+      <div class="lg"><span class="swatch" style="background:var(--fill)"></span> % klaar (10 zones = 10% each)</div>
+      <div class="lg"><span class="swatch" style="background:var(--brand-2)"></span> feedback round processed</div>
+      <div class="lg"><span class="dp" style="display:inline-flex"><span class="dpstep on">D</span><span class="dpstep on">S</span><span class="dpstep">A</span></span> design proposal: draft → submitted → approved</div>
     </div>
   </section>
 
-  <section>
-    <div class="sec-head"><h2>Progress by chapter</h2><span class="sec-note" id="chapNote">across all variants</span></div>
-    <div class="card chaptbl">
+  <section id="dlSec">
+    <div class="sec-head"><h2>Dates</h2><span class="sec-note">briefings, deliveries and reviews in order</span></div>
+    <div class="card dl">
       <table>
-        <thead><tr>
-          <th>Chapter</th><th style="width:32%">Weighted progress</th><th class="n">%</th>
-          <th class="n">Slides / deck</th><th class="n">FB 1</th><th class="n">FB 2</th><th class="n">Validated</th>
-        </tr></thead>
-        <tbody id="chapBody"></tbody>
+        <thead><tr><th>When</th><th>What</th><th>Module · subsection</th><th class="n">Net slides</th><th>Status</th></tr></thead>
+        <tbody id="dlBody"></tbody>
       </table>
     </div>
   </section>
@@ -403,26 +1095,12 @@
       <button class="btn" id="dlHtml">⤓ Download dashboard (.html)</button>
       <button class="btn" id="upJson">⤒ Import figures (.json)</button>
       <input type="file" id="fileIn" accept=".json,application/json" hidden>
-      <button class="btn" id="tblBtn" aria-pressed="false">☰ Table view</button>
-      <span class="dirty" id="dirty"><span class="dot"></span> unsaved changes</span>
     </div>
     <div id="impMsg"></div>
-    <div class="card" id="tableview">
-      <table>
-        <thead><tr id="tvHead"></tr></thead>
-        <tbody id="tvBody"></tbody>
-      </table>
-    </div>
     <p class="foot">
-      <span class="ednote"><b>The Excel workbook is the master record.</b> Keep <code>MyGuide-progress.xlsx</code> up to date in SharePoint, then here: <i>Import from Excel</i> → <i>Export figures (.json)</i> → upload the result as <code>progress.json</code>. The importer reads three sheets — <b>Progress</b> (one row per deck × chapter), <b>Slides</b> (one row per segment × audience × chapter) and <b>Design</b> (one row per segment × audience) — matching columns by header name, so extra columns or a different column order are fine.<br>
-      <b>Editing here instead.</b> You can still click directly: zone <i>n</i> in a strip sets that chapter to <i>n</i>×10%, clicking the last filled zone steps back, and arrow keys work when a strip has focus. The <b>1</b> and <b>2</b> pips cycle <i>not started → in review → processed</i>; <b>✓</b> toggles client validation; slide counts sit on the shaded audience row. Bear in mind these edits are not written back to Excel, so the next import overwrites them.<br></span>
-      <b>Weighting.</b> Every percentage on this page is a weighted average, not a plain one, so that "50% done" reflects effort rather than a count of ticked boxes. Two factors combine:<br>
-      &nbsp;&nbsp;<b>1 · Base language.</b> The NL decks are built from scratch; FR and EN are derived from them. We estimate the base version takes roughly <span id="wNote">2</span>× as long, so an NL chapter carries twice the weight of the same chapter in FR or EN. That factor is an estimate — if the translation rounds turn out heavier or lighter than expected, change <code>baseWeight</code> in the <code>myguide-data</code> block and every figure recalculates.<br>
-      &nbsp;&nbsp;<b>2 · Segment.</b> Private is built first and Priority is derived from it, going an estimated <b>3× faster</b>, so a Priority chapter carries a third of the weight of the same chapter in Private. Wealth Management is currently set to the same effort as Private — change <code>segmentEffort</code> in the <code>myguide-data</code> block if that is wrong. The factor applies to that segment's design proposal too.<br>
-      &nbsp;&nbsp;<b>3 · Slide volume.</b> With <i>Slide-weighted</i> on (top right), each chapter also counts in proportion to its slide count, so a 22-slide chapter moves the needle more than a 9-slide one. Switch it off to weight all five chapters equally. It only engages once <b>every</b> chapter of <b>every</b> segment and audience has a slide count — partial data would let the few filled-in chapters carry the whole figure, so until the Slides tab is complete the dashboard counts all chapters equally and the button turns amber to say so.<br>
-      <span class="ednote"><b>Sharing with the client.</b> Click <i>Download dashboard</i> for a single standalone .html file with the current figures baked in and editing locked. Just send it — no server, no install. To publish to a web page instead, export <i>Cijfers</i> as <code>progress.json</code>, drop it next to this file on your host, and load the page with <code>?data=progress.json</code>.<br>
-      <b>Excluded chapters.</b> <code>excludedChapters</code> lists the chapters left out of the dashboard, numbered as the workbook numbers them. Chapter 3 (<i>6 kernvragen</i>) is currently excluded: it stays in the spreadsheet and in the data, but is left out of every column, total and count here, so nothing has to be renumbered and putting it back is a one-line change. The remaining chapters keep their original numbers.<br>
-      <b>Chapter titles and weighting</b> live in the <code>myguide-data</code> block at the top of the file; <code>{tier}</code> resolves to the segment name. Colours come from the MyGuide PowerPoint theme (Accent 1 <code>#004c45</code>, Dark 2 <code>#017f50</code>).</span>
+      <span class="ednote"><b>The Excel workbook is the master record.</b> Keep <code>MyGuide-progress.xlsx</code> up to date in SharePoint; the sync regenerates <code>progress.json</code> within about fifteen minutes. To publish immediately: <i>Import from Excel</i> → <i>Export figures</i> → upload the result as <code>progress.json</code>. This page is read-only by design — editing here would be overwritten by the next sync.<br></span>
+      <b>How the percentage is built.</b> Every deliverable is weighted by its <b>net</b> slide count, so a 150-slide subsection moves the figure further than a 30-slide one. A module that has subsections takes its percentage from them; a module without subsections uses its own. Each deliverable exists in every language, and the <b>base</b> version — the one built from scratch, usually NL but set per module in the workbook — carries <span id="bwNote">2</span>× the weight of a translation. An approved design proposal counts as <span id="dpwNote">20</span> slides of work per module, and is shared across all three languages. Slide counts, the briefing date and the briefing content are shared too; everything else is tracked per language. Slide weighting only engages once every deliverable has a net slide count — until then every row counts equally and the button above turns amber, because rows still on zero would otherwise carry no weight at all and a handful of filled-in cells would drive the whole number.<br>
+      <span class="ednote"><b>Structure</b> lives in the <code>myguide-data</code> block at the top of this file. Colours come from the MyGuide PowerPoint theme (Accent 1 <code>#004c45</code>, Dark 2 <code>#017f50</code>).</span>
       <span id="srcNote"></span>
     </p>
   </section>
@@ -431,584 +1109,390 @@
 <script>
 (function(){
   "use strict";
-
   var DATA = JSON.parse(document.getElementById('myguide-data').textContent);
-  var SEG=DATA.segments, AUD=DATA.audiences, LANG=DATA.languages, CH=DATA.chapters;
-  var NCH=CH.length, BW=DATA.baseWeight||2, BASELANG=DATA.baseLanguage||LANG[0];
-  var SW = DATA.slideWeighting!==false;
-  /* Chapters listed in excludedChapters (1-based, as the spreadsheet numbers
-     them) are dropped from the dashboard but kept in the data and in the
-     workbook, so nothing has to be renumbered and bringing one back is a
-     one-line change. ACTIVE holds the indices that still count. */
-  var EXCL={}; (DATA.excludedChapters||[]).forEach(function(n){ EXCL[n-1]=true; });
-  var ACTIVE=[]; for(var _i=0;_i<NCH;_i++) if(!EXCL[_i]) ACTIVE.push(_i);
-  var NACT=ACTIVE.length;
-  var SEGLAB = DATA.segmentLabels || {};
-  function segLabel(s){ return SEGLAB[s] || s; }
-
-  /* Effort per segment, relative to the one that gets built first. Priority is
-     derived from Private and goes roughly three times faster, so its chapters
-     carry a third of the weight. Same idea as the base-language factor, one
-     axis up. */
-  var SEGEFF = DATA.segmentEffort || {};
-  function segEffort(s){ var v=SEGEFF[s]; return (typeof v==='number' && v>0) ? v : 1; }
-
-  /* Design proposal — one per segment × audience, sitting above that group's
-     language rows because all three languages wait on the same approved design.
-     Tracked as a ladder rather than a percentage, then mapped to a percentage
-     so it can carry weight in the totals. */
-  var DP_STATES = ['not started','draft','submitted','approved'];
+  var DP_STATES = DATA.designStates || ['not started','draft','submitted','approved'];
   var DP_SHORT  = ['—','D','S','A'];
-  var DP_PCT    = [0, 33, 67, 100];
+  var DP_PCT    = [0,33,67,100];
   var DP_SLIDES = (typeof DATA.designProposalSlides==='number') ? DATA.designProposalSlides : 20;
-  var design = DATA.design || {};
-  function dstate(gid){ var v=design[gid]; return (typeof v==='number' && v>=0 && v<DP_STATES.length) ? v : 0; }
-  function setDstate(gid,v){ design[gid]=Math.max(0,Math.min(DP_STATES.length-1,v)); }
-  var slides = DATA.slides || {};
-  var cells  = DATA.cells  || {};
-  var locked = !!DATA.locked;
-  var dirty  = false;
+  var modules   = DATA.modules || [];
+  var SW        = DATA.slideWeighting !== false;
+  var LANGS     = DATA.languages || ['NL','FR','EN'];
+  var BW        = (typeof DATA.baseWeight==='number') ? DATA.baseWeight : 2;
+  function baseLang(m){ return (m && LANGS.indexOf(m.base)>-1) ? m.base : LANGS[0]; }
+  var LFILTER=null;                       /* null until the chips are built */
+  function activeLangs(){ return LANGS.filter(function(L){ return !LFILTER || LFILTER[L]; }); }
+  function langOf(row,L){
+    if(!row.langs) row.langs={};
+    if(!row.langs[L]) row.langs[L]={pct:0,fb1:0,fb2:0,final:false,delivery:'',review:'',compliance:false};
+    return row.langs[L];
+  }
 
-  /* ---- embed mode -------------------------------------------------------
-     ?embed=1 forces it on, ?embed=0 forces it off, otherwise it turns on
-     automatically when the page is running inside an iframe. Embed mode is
-     read-only and hides the export controls.
-     ?data=<url> loads figures from an external JSON (defaults to
-     progress.json when embedded), so publishing an update means replacing
-     that one small file rather than the whole dashboard.                  */
   var PARAMS  = new URLSearchParams(location.search);
   var INFRAME = (function(){ try{ return window.parent!==window; }catch(e){ return true; } })();
   var EMBED   = PARAMS.get('embed')==='1' || (PARAMS.get('embed')!=='0' && INFRAME);
   var DATAURL = PARAMS.get('data') || (EMBED ? 'progress.json' : null);
-  if(EMBED){ locked = true; document.documentElement.classList.add('embed'); }
+  if(EMBED) document.documentElement.classList.add('embed');
 
-  var filters={ seg:new Set(SEG), aud:new Set(AUD), lang:new Set(LANG) };
-
-  /* hierarchy: segment › audience › language */
-  var groups=[], decks=[];
-  SEG.forEach(function(s){ AUD.forEach(function(a){
-    var gid=a+'|'+s;
-    var g={ id:gid, seg:s, aud:a, decks:[] };
-    LANG.forEach(function(l){
-      var base = l===BASELANG;
-      var d={ id:a+'|'+l+'|'+s, gid:gid, aud:a, lang:l, seg:s, base:base,
-              w: (base?BW:1) * segEffort(s) };
-      g.decks.push(d); decks.push(d);
+  /* ---------------- model helpers ----------------
+     A module with subsections is a container: its percentage comes from them.
+     A module without subsections is itself the deliverable. "Leaves" are the
+     things that actually get built, and everything rolls up from those.      */
+  function subsOf(m){ return (m.subs && m.subs.length) ? m.subs : null; }
+  /* A deliverable is a module without subsections, or a subsection. Each one
+     exists in every language, and the language version is what actually gets
+     built — so that pair is the unit everything rolls up from. */
+  function deliverables(){
+    var out=[];
+    modules.forEach(function(m){
+      var s=subsOf(m);
+      if(s) s.forEach(function(x){ out.push({row:x, mod:m, label:x.label||'', isSub:true}); });
+      else  out.push({row:m, mod:m, label:'', isSub:false});
     });
-    groups.push(g);
-  });});
-  var GBY={}; groups.forEach(function(g){ GBY[g.id]=g; });
-
-  /* ---- data accessors ---- */
-  function slideRow(gid){
-    if(!slides[gid]) slides[gid]=new Array(NCH).fill(0);
-    while(slides[gid].length<NCH) slides[gid].push(0);
-    return slides[gid];
+    return out;
   }
-  function slideOf(gid,i){ var v=slideRow(gid)[i]; return typeof v==='number'?v:0; }
-  function groupSlides(gid){ var s=0; ACTIVE.forEach(function(i){ s+=slideOf(gid,i); }); return s; }
-  function cell(id,i){
-    if(!cells[id]) cells[id]=[];
-    if(!cells[id][i]) cells[id][i]={p:0,f1:0,f2:0,v:false};
-    var c=cells[id][i];
-    if(typeof c.p!=='number') c.p=0;
-    if(typeof c.f1!=='number') c.f1=0;
-    if(typeof c.f2!=='number') c.f2=0;
-    c.v=!!c.v;
-    return c;
+  function leaves(){
+    var out=[], LA=activeLangs();
+    deliverables().forEach(function(d){
+      LA.forEach(function(L){
+        out.push({row:d.row, mod:d.mod, label:d.label, isSub:d.isSub,
+                  lang:L, lv:langOf(d.row,L), isBase:(L===baseLang(d.mod))});
+      });
+    });
+    return out;
   }
-  function touch(){ dirty=true; document.getElementById('dirty').classList.add('show'); }
-  /* Weighted average of progress.
-     Weight per chapter = language factor (base ×BW) × slide count (when slide
-     weighting is on). If the slide side sums to zero — no slide counts entered
-     yet — we fall back to the language factor alone so the figures stay
-     meaningful on an empty file.
+  function num(v){ var n=parseFloat(v); return isNaN(n)?0:n; }
+  function pct(v){ return Math.max(0,Math.min(100,Math.round(num(v)))); }
+  function netOf(r){ return Math.max(0,Math.round(num(r.netto))); }
+  function dstate(m){ var v=m.design; return (typeof v==='number'&&v>=0&&v<DP_STATES.length)?v:0; }
 
-     withDP adds each covered group's design proposal once, not once per
-     language, since the three languages share one proposal. Deck rows leave it
-     out so a deck total means that deck's own chapters; every roll-up above
-     deck level includes it.                                                  */
-  /* Slide weighting is only meaningful once every chapter of every group has a
-     slide count. With partial data the chapters that are still on 0 carry no
-     weight at all, which lets a handful of filled-in cells — or the design
-     proposals, whose weight is a fixed slide-equivalent — dominate the whole
-     figure. So it engages all-or-nothing, and falls back to equal chapters. */
-  var SLIDES_OK=false;
-  function slidesComplete(){
-    for(var gi=0; gi<groups.length; gi++){
-      var row=slideRow(groups[gi].id);
-      for(var ai=0;ai<NACT;ai++) if(!(row[ACTIVE[ai]]>0)) return false;
-    }
-    return true;
+  var LEAVES=[], DELIVS=[], SLIDES_OK=false;
+  function recompute(){
+    DELIVS = deliverables();
+    LEAVES = leaves();
+    SLIDES_OK = DELIVS.length>0 && DELIVS.every(function(d){ return netOf(d.row)>0; });
   }
-  function agg(list, chaps, withDP){
-    var useSlides = SW && SLIDES_OK;
-    var chDen=0;
-    list.forEach(function(d){ chaps.forEach(function(i){
-      chDen += d.w * (useSlides ? slideOf(d.gid,i) : 1);
-    });});
-    if(useSlides && chDen<=0) useSlides=false;
+  function useSlides(){ return SW && SLIDES_OK; }
+  /* the base version is built from scratch, the other two derive from it */
+  function wOf(l){ return (useSlides()? netOf(l.row) : 1) * (l.isBase ? BW : 1); }
 
-    var num=0, den=0;
-    list.forEach(function(d){ chaps.forEach(function(i){
-      var w = d.w * (useSlides ? slideOf(d.gid,i) : 1);
-      num += cell(d.id,i).p * w; den += w;
-    });});
-
+  /* weighted average over a set of leaves, optionally adding the design
+     proposals of the modules those leaves fully cover */
+  function avg(list, withDP){
+    var num_=0, den=0;
+    list.forEach(function(l){ var w=wOf(l); num_+=pct(l.lv.pct)*w; den+=w; });
     if(withDP){
-      /* A design proposal belongs to a whole group, not to any one language, so
-         it only counts when the slice covers every language of that group.
-         Without this a single-language view (the NL / FR / EN tiles) would carry
-         all six proposals against only its own third of the chapter weight, and
-         FR would read higher than NL at identical progress. */
-      var seen={}; list.forEach(function(d){ seen[d.gid]=(seen[d.gid]||0)+1; });
-      var dwBase = useSlides ? DP_SLIDES : 1;
-      if(dwBase>0) Object.keys(seen).forEach(function(gid){
-        if(seen[gid]!==LANG.length) return;
-        var dw = dwBase * segEffort(GBY[gid] ? GBY[gid].seg : '');
-        num += DP_PCT[dstate(gid)] * dw; den += dw;
+      var seen={};
+      list.forEach(function(l){ seen[modules.indexOf(l.mod)]=1; });
+      var dw = useSlides() ? DP_SLIDES : 1;
+      if(dw>0) Object.keys(seen).forEach(function(mi){
+        num_ += DP_PCT[dstate(modules[mi])]*dw; den += dw;
       });
     }
-    return den? num/den : 0;
+    return den ? num_/den : 0;
   }
-  function deckPct(d){ return agg([d], ACTIVE, false); }  /* chapters only */
-  function wavg(list){ return agg(list, ACTIVE, true); }  /* includes design proposals */
-  function chapWavg(i,list){ return agg(list||decks, [i], false); }
-  function chapShort(i){ return CH[i].replace('{tier}','[segment]'); }
-  function chapTitle(i,seg){ return CH[i].replace('{tier}', segLabel(seg||SEG[0])); }
+  function modPct(m){
+    return avg(LEAVES.filter(function(l){ return l.mod===m; }), false);
+  }
+  function overall(){ return avg(LEAVES, true); }
   function fmt(n){ return Math.round(n); }
-  function visDecks(){ return decks.filter(function(d){
-    return filters.seg.has(d.seg)&&filters.aud.has(d.aud)&&filters.lang.has(d.lang); }); }
 
-  /* ---------------- filters ---------------- */
-  function buildFilters(){
-    [['fSeg',SEG,'seg'],['fAud',AUD,'aud'],['fLang',LANG,'lang']].forEach(function(cfg){
-      var host=document.getElementById(cfg[0]); host.innerHTML='';
-      host.style.display='flex'; host.style.gap='6px';
-      cfg[1].forEach(function(v){
-        var b=document.createElement('button');
-        b.className='f'; b.textContent=v; b.setAttribute('aria-pressed','true');
-        b.onclick=function(){
-          var s=filters[cfg[2]];
-          if(s.has(v)){ if(s.size>1) s.delete(v); } else s.add(v);
-          b.setAttribute('aria-pressed', s.has(v)?'true':'false');
-          renderAll();
-        };
-        host.appendChild(b);
-      });
-    });
+  /* ---------------- dates ----------------
+     Cells may hold a real date or free text like "Week van 7-dec". Parse what
+     we can so the Dates table can sort and flag; show the rest verbatim.     */
+  /* Dates get typed the way people actually write them in this project:
+     "23-Oct", "20-Nov", "Week van 7-dec", "06/08/2026". Read all of those so
+     the Dates table can sort and flag, and remember when the entry meant a
+     week rather than a day so the display can still say so.               */
+  var MONTHS={jan:0,feb:1,mrt:2,maa:2,mar:2,apr:3,mei:4,may:4,jun:5,jul:6,aug:7,
+              sep:8,sept:8,okt:9,oct:9,nov:10,dec:11};
+  function withYear(mo,day){
+    /* no year given: assume the nearest one, so "23-Oct" read in December
+       means this year, while "15-Feb" means next */
+    var now=new Date(), d=new Date(now.getFullYear(),mo,day);
+    var months=(d-now)/2629800000;
+    if(months<-6) d=new Date(now.getFullYear()+1,mo,day);
+    else if(months>6) d=new Date(now.getFullYear()-1,mo,day);
+    return d;
   }
-
-  /* ---------------- matrix ---------------- */
-  function buildHead(){
-    var tr=document.getElementById('matHead'); tr.innerHTML='';
-    var th=document.createElement('th'); th.textContent='Segment › audience › language'; tr.appendChild(th);
-    for(var ai=0;ai<NACT;ai++){
-      var i=ACTIVE[ai];
-      var t=document.createElement('th'); t.className='chap';
-      t.innerHTML='<span class="chnum">Ch '+(i+1)+'</span>'+chapShort(i);
-      tr.appendChild(t);
+  function parseDate(v){
+    if(v===null||v===undefined||v==='') return null;
+    if(typeof v==='number'){                       /* Excel serial */
+      var d0=new Date((v-25569)*86400000);
+      return isNaN(d0.getTime())?null:d0;
     }
-    var tt=document.createElement('th'); tt.className='total'; tt.textContent='Deck total'; tr.appendChild(tt);
-  }
-
-  var FBL=['not started','in review','processed'];
-
-  function langCell(d,i){
-    var c=cell(d.id,i);
-    var wrap=document.createElement('div'); wrap.className='cellwrap';
-    var ctx=segLabel(d.seg)+' · '+d.aud+' · '+d.lang+'\n'+chapTitle(i,d.seg);
-
-    var a=document.createElement('div'); a.className='rowA';
-    var strip=document.createElement('div');
-    strip.className='zones'+(locked?' locked':'')+(c.p>=100?' full':'');
-    strip.tabIndex=locked?-1:0;
-    strip.setAttribute('role','slider');
-    strip.setAttribute('aria-valuemin','0'); strip.setAttribute('aria-valuemax','100');
-    strip.setAttribute('aria-valuenow',c.p);
-    strip.setAttribute('aria-label',ctx.replace('\n',' — ')+': '+c.p+'% complete');
-    strip.title=ctx+'\n'+slideOf(d.gid,i)+' slides · '+c.p+'% complete';
-    var filled=Math.round(c.p/10);
-    for(var z=0;z<10;z++){ var s=document.createElement('div'); s.className='z'+(z<filled?' on':''); strip.appendChild(s); }
-    if(!locked){
-      strip.addEventListener('click',function(ev){
-        var r=strip.getBoundingClientRect();
-        var idx=Math.max(0,Math.min(9,Math.floor(((ev.clientX-r.left)/r.width)*10)));
-        var target=(idx+1)*10;
-        c.p=(c.p===target)? idx*10 : target;
-        touch(); renderAll();
-      });
-      strip.addEventListener('keydown',function(ev){
-        var step=0;
-        if(ev.key==='ArrowRight'||ev.key==='ArrowUp') step=10;
-        else if(ev.key==='ArrowLeft'||ev.key==='ArrowDown') step=-10;
-        else if(ev.key==='Home'){ c.p=0; touch(); renderAll(); ev.preventDefault(); return; }
-        else if(ev.key==='End'){ c.p=100; touch(); renderAll(); ev.preventDefault(); return; }
-        else return;
-        ev.preventDefault(); c.p=Math.max(0,Math.min(100,c.p+step)); touch(); renderAll();
-      });
+    var s=String(v).trim(); if(!s) return null;
+    var m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if(m) return new Date(+m[1],+m[2]-1,+m[3]);
+    m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);   /* day first */
+    if(m) return new Date(+m[3],+m[2]-1,+m[1]);
+    /* "7-dec", "23 Oct", "Week van 14-dec", "wk 7 december" */
+    m=s.match(/(\d{1,2})\s*[-\/ .]?\s*([a-zA-Z]{3,10})\.?(?:\s+(\d{4}))?/);
+    if(m){
+      var mo=MONTHS[m[2].toLowerCase().slice(0,4)];
+      if(mo===undefined) mo=MONTHS[m[2].toLowerCase().slice(0,3)];
+      if(mo!==undefined){
+        return m[3] ? new Date(+m[3],mo,+m[1]) : withYear(mo,+m[1]);
+      }
     }
-    var pc=document.createElement('span');
-    pc.className='cellpct'+(c.p>=100?' full':'');
-    pc.textContent = c.p>=100 ? '✓' : (c.p===0 ? '–' : c.p+'%');
-    a.appendChild(strip); a.appendChild(pc);
-
-    var b=document.createElement('div'); b.className='rowB';
-    var lab=document.createElement('span'); lab.className='fblab'; lab.textContent='FB'; b.appendChild(lab);
-    var pips=document.createElement('div'); pips.className='pips';
-    [['f1','1','Feedback round 1'],['f2','2','Feedback round 2']].forEach(function(k){
-      var st=c[k[0]];
-      var p=document.createElement('button');
-      p.className='pip'+(st===1?' s1':st===2?' s2':'');
-      p.textContent=k[1]; p.disabled=locked;
-      p.title=ctx+'\n'+k[2]+': '+FBL[st];
-      p.setAttribute('aria-label',ctx.replace('\n',' — ')+' — '+k[2]+': '+FBL[st]);
-      p.onclick=function(){ c[k[0]]=(c[k[0]]+1)%3; touch(); renderAll(); };
-      pips.appendChild(p);
-    });
-    var v=document.createElement('button');
-    v.className='pip'+(c.v?' vok':''); v.textContent='✓'; v.disabled=locked;
-    v.title=ctx+'\nValidated by client: '+(c.v?'yes':'no');
-    v.setAttribute('aria-label',ctx.replace('\n',' — ')+' — validated by client: '+(c.v?'yes':'no'));
-    v.setAttribute('aria-pressed', c.v?'true':'false');
-    v.onclick=function(){ c.v=!c.v; touch(); renderAll(); };
-    pips.appendChild(v);
-    b.appendChild(pips);
-
-    wrap.appendChild(a); wrap.appendChild(b);
-    return wrap;
+    return null;
   }
-
-  /* The design proposal ladder: steps filled up to the current state, read the
-     same way as a zone strip. Click a step to set it, click the last filled
-     step to go back. */
-  function designControl(g){
-    var st=dstate(g.id);
-    var wrap=document.createElement('div'); wrap.className='dp'+(st>=DP_STATES.length-1?' done':'');
-    var lab=document.createElement('span'); lab.className='dplab'; lab.textContent='Design';
-    wrap.appendChild(lab);
-
-    var steps=document.createElement('div');
-    steps.className='dpsteps'+(locked?' locked':'');
-    steps.tabIndex=locked?-1:0;
-    steps.setAttribute('role','slider');
-    steps.setAttribute('aria-valuemin','0');
-    steps.setAttribute('aria-valuemax',String(DP_STATES.length-1));
-    steps.setAttribute('aria-valuenow',String(st));
-    steps.setAttribute('aria-valuetext',DP_STATES[st]);
-    steps.setAttribute('aria-label',g.aud+' · '+segLabel(g.seg)+' — design proposal: '+DP_STATES[st]);
-    steps.title=g.aud+' · '+segLabel(g.seg)+'\nDesign proposal: '+DP_STATES[st]+
-                '\ndraft → submitted → approved';
-    for(var k=1;k<DP_STATES.length;k++){
-      (function(k){
-        var b=document.createElement('span');
-        b.className='dpstep'+(k<=st?' on':'');
-        b.textContent=DP_SHORT[k];
-        b.title=DP_STATES[k];
-        if(!locked) b.onclick=function(ev){
-          ev.stopPropagation();
-          setDstate(g.id, dstate(g.id)===k ? k-1 : k);
-          touch(); renderAll();
-        };
-        steps.appendChild(b);
-      })(k);
+  function isWeek(v){ return /\bw(ee)?k\b/i.test(String(v==null?'':v)); }
+  function dateCell(v){
+    if(v===undefined||v===null||v==='') return '<span class="dash">&mdash;</span>';
+    var d=parseDate(v), txt=String(v);
+    if(d){
+      txt=(isWeek(v)?'wk ':'')+d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+      var days=Math.round((d-new Date())/86400000);
+      if(days<0)  return '<span class="dt past">'+txt+'</span>';
+      if(days<=14) return '<span class="dt soon">'+txt+'</span>';
     }
-    if(!locked) steps.addEventListener('keydown',function(ev){
-      var cur=dstate(g.id), step=0;
-      if(ev.key==='ArrowRight'||ev.key==='ArrowUp') step=1;
-      else if(ev.key==='ArrowLeft'||ev.key==='ArrowDown') step=-1;
-      else return;
-      ev.preventDefault(); setDstate(g.id,cur+step); touch(); renderAll();
-    });
-    wrap.appendChild(steps);
-
-    var txt=document.createElement('span');
-    txt.className='dpstate'+(st>=DP_STATES.length-1?' ok':'');
-    txt.textContent=DP_STATES[st];
-    wrap.appendChild(txt);
-    return wrap;
+    return '<span class="dt">'+txt+'</span>';
+  }
+  function truthy(v){
+    if(v===true) return true;
+    if(typeof v==='number') return v===1;
+    var n=String(v==null?'':v).toLowerCase().replace(/[^a-z0-9]/g,'');
+    return n==='yes'||n==='y'||n==='true'||n==='x'||n==='1'||n==='ja';
   }
 
-  function buildBody(){
-    var tb=document.getElementById('matBody'); tb.innerHTML='';
-    var any=false;
-
-    SEG.forEach(function(sg){
-      if(!filters.seg.has(sg)) return;
-      var segDecks=visDecks().filter(function(d){ return d.seg===sg; });
-      if(!segDecks.length) return;
-
-      var sr=document.createElement('tr'); sr.className='segrow';
-      var sc=document.createElement('td'); sc.colSpan=NACT+2;
-      sc.innerHTML='<span>'+segLabel(sg)+'</span> <span class="gpct">— '+fmt(wavg(segDecks))+'%</span><span class="rule"></span>';
-      sr.appendChild(sc); tb.appendChild(sr);
-
-      groups.filter(function(g){ return g.seg===sg && filters.aud.has(g.aud); }).forEach(function(g){
-        var rows=g.decks.filter(function(d){ return filters.lang.has(d.lang); });
-        if(!rows.length) return;
-        any=true;
-
-        /* --- audience row: name + slide count per chapter --- */
-        var ar=document.createElement('tr'); ar.className='audrow';
-        var ac=document.createElement('td');
-        ac.innerHTML='<div class="aname">'+g.aud+' <span class="gpct">'+fmt(wavg(rows))+'%</span></div>'+
-                     '<div class="ameta">'+segLabel(sg)+' · slides apply to all languages</div>';
-        ac.appendChild(designControl(g));
-        ar.appendChild(ac);
-        for(var ai=0;ai<NACT;ai++){
-          (function(i){
-            var td=document.createElement('td');
-            var box=document.createElement('label'); box.className='slidebox';
-            var inp=document.createElement('input');
-            inp.type='number'; inp.min='0'; inp.max='999';
-            inp.value=slideOf(g.id,i)||''; inp.placeholder='0'; inp.disabled=locked;
-            inp.title=g.aud+' · '+segLabel(sg)+'\n'+chapTitle(i,sg)+'\nSlides in this chapter (all languages)';
-            inp.setAttribute('aria-label',g.aud+' '+segLabel(sg)+' — '+chapTitle(i,sg)+': slides');
-            inp.addEventListener('change',function(){
-              slideRow(g.id)[i]=Math.max(0,Math.min(999,parseInt(inp.value,10)||0));
-              touch(); renderAll();
-            });
-            var sp=document.createElement('span'); sp.textContent='slides';
-            box.appendChild(inp); box.appendChild(sp);
-            td.appendChild(box); ar.appendChild(td);
-          })(ACTIVE[ai]);
-        }
-        var at=document.createElement('td'); at.className='audtotal';
-        at.innerHTML=(groupSlides(g.id)||'—')+'<small>slides / deck</small>';
-        ar.appendChild(at); tb.appendChild(ar);
-
-        /* --- one row per language --- */
-        rows.forEach(function(d){
-          var tr=document.createElement('tr'); tr.className='langrow';
-          var td=document.createElement('td'); td.className='langcell';
-          var nm=document.createElement('div'); nm.className='langname';
-          nm.appendChild(document.createTextNode(d.lang));
-          if(d.base){ var bg=document.createElement('span'); bg.className='badge src'; bg.textContent='base'; nm.appendChild(bg); }
-          var mt=document.createElement('div'); mt.className='langmeta';
-          mt.textContent='MyGuide '+d.aud.toLowerCase()+' · '+d.lang+' · '+segLabel(d.seg);
-          td.appendChild(nm); td.appendChild(mt); tr.appendChild(td);
-
-          ACTIVE.forEach(function(i){ var c=document.createElement('td'); c.appendChild(langCell(d,i)); tr.appendChild(c); });
-
-          var p=deckPct(d);
-          var tc=document.createElement('td'); tc.className='totalcell';
-          tc.innerHTML='<div class="totalpct">'+fmt(p)+'%</div>'+
-                       '<div class="totalbar"><i style="width:'+p+'%"></i></div>';
-          tr.appendChild(tc); tb.appendChild(tr);
-        });
-      });
-    });
-
-    if(!any){
-      var tr=document.createElement('tr'), td=document.createElement('td');
-      td.colSpan=NACT+2; td.style.padding='26px'; td.style.color='var(--muted)';
-      td.textContent='No decks match the current filters.';
-      tr.appendChild(td); tb.appendChild(tr);
-    }
-  }
-
-  /* ---------------- pipeline ---------------- */
+  /* ---------------- counts ---------------- */
   function counts(){
-    var n=decks.length*NACT, done=0,f1=0,f2=0,val=0,sl=0,dpOk=0;
-    groups.forEach(function(g){ if(dstate(g.id)>=DP_STATES.length-1) dpOk++; });
-    decks.forEach(function(d){ ACTIVE.forEach(function(i){ var c=cell(d.id,i);
-      if(c.p>=100) done++; if(c.f1===2) f1++; if(c.f2===2) f2++; if(c.v) val++;
-      sl+=slideOf(d.gid,i); }); });
-    return {n:n,done:done,f1:f1,f2:f2,val:val,slides:sl,dpOk:dpOk,ng:groups.length};
+    var n=LEAVES.length,done=0,f1=0,f2=0,fin=0,comp=0,net=0,bruto=0;
+    LEAVES.forEach(function(l){
+      var v=l.lv;
+      if(pct(v.pct)>=100) done++;
+      if(pct(v.fb1)>=100) f1++;
+      if(pct(v.fb2)>=100) f2++;
+      if(truthy(v.final)) fin++;
+      if(truthy(v.compliance)) comp++;
+    });
+    DELIVS.forEach(function(d){ net+=netOf(d.row); });
+    modules.forEach(function(m){ bruto+=Math.max(0,Math.round(num(m.bruto))); });
+    var dpOk=0; modules.forEach(function(m){ if(dstate(m)>=DP_STATES.length-1) dpOk++; });
+    return {n:n,done:done,f1:f1,f2:f2,fin:fin,comp:comp,net:net,bruto:bruto,
+            dpOk:dpOk,nm:modules.length};
   }
+
+  /* ---------------- render: pipeline + tiles ---------------- */
   function buildPipe(){
-    var k=counts(), h='';
-    [['Design proposal approved',k.dpOk,k.ng,1],['Production complete',k.done,k.n,2],
+    var k=counts(),h='';
+    [['Design proposal approved',k.dpOk,k.nm,1],['Production complete',k.done,k.n,2],
      ['Feedback round 1 processed',k.f1,k.n,3],['Feedback round 2 processed',k.f2,k.n,4],
-     ['Validated by client',k.val,k.n,5]].forEach(function(r){
-      var pct=r[2]? r[1]/r[2]*100 : 0;
+     ['Final',k.fin,k.n,5],['Compliance validated',k.comp,k.n,6]].forEach(function(r){
+      var p=r[2]? r[1]/r[2]*100 : 0;
       h+='<div class="card pstep"><div class="pstep-lab"><span class="pnum">'+r[3]+'</span>'+r[0]+'</div>'+
          '<div class="pstep-val">'+r[1]+'<small>/ '+r[2]+'</small></div>'+
-         '<div class="minibar"><i style="width:'+pct+'%"></i></div></div>';
+         '<div class="minibar"><i style="width:'+p+'%"></i></div></div>';
     });
     document.getElementById('pipe').innerHTML=h;
+    document.getElementById('pipeNote').textContent=
+      'how far the '+k.n+' deliverables and '+k.nm+' design proposals have moved';
   }
-
-  /* ---------------- tiles ---------------- */
-  function tile(lab,pct,sub){
+  function tile(lab,val,sub,bar){
     return '<div class="card tile"><div class="tile-lab">'+lab+'</div>'+
-      '<div class="tile-val">'+fmt(pct)+'<small>%</small></div>'+
-      '<div class="tile-sub">'+sub+'</div>'+
-      '<div class="minibar"><i style="width:'+pct+'%"></i></div></div>';
+      '<div class="tile-val">'+val+'</div><div class="tile-sub">'+sub+'</div>'+
+      (bar===null?'':'<div class="minibar"><i style="width:'+bar+'%"></i></div>')+'</div>';
   }
   function buildTiles(){
-    var h='';
-    SEG.forEach(function(s){ var l=decks.filter(function(d){return d.seg===s;});
-      h+=tile(segLabel(s), wavg(l), l.length+' decks · '+l.length*NACT+' chapters'); });
-    AUD.forEach(function(a){ var l=decks.filter(function(d){return d.aud===a;});
-      var sl=groups.filter(function(g){return g.aud===a;}).reduce(function(t,g){return t+groupSlides(g.id);},0);
-      h+=tile(a, wavg(l), l.length+' decks'+(sl?' · '+sl+' slides':'')); });
-    LANG.forEach(function(g){ var l=decks.filter(function(d){return d.lang===g;});
-      h+=tile(g, wavg(l), l.length+' decks'+(g===BASELANG?' · base':'')); });
+    var k=counts(),h='';
+    modules.forEach(function(m){
+      var p=modPct(m), s=subsOf(m);
+      h+=tile(m.name, fmt(p)+'<small>%</small>',
+              (s? s.length+' subsections' : 'single deliverable')+
+              ' · base '+baseLang(m)+' · '+(DP_STATES[dstate(m)]), p);
+    });
     document.getElementById('tiles').innerHTML=h;
   }
 
-  /* ---------------- chapter table ---------------- */
-  function buildChap(){
-    var tb=document.getElementById('chapBody'); tb.innerHTML='';
-    for(var ai=0;ai<NACT;ai++){
-      (function(i){
-        var p=chapWavg(i), f1=0,f2=0,v=0;
-        decks.forEach(function(d){ var c=cell(d.id,i); if(c.f1===2)f1++; if(c.f2===2)f2++; if(c.v)v++; });
-        var per=groups.map(function(g){ return slideOf(g.id,i); });
-        var uniq=per.filter(function(x,ix){ return per.indexOf(x)===ix; });
-        var slTxt = uniq.length===1 ? (uniq[0]||'—')
-                  : Math.min.apply(null,per)+'–'+Math.max.apply(null,per);
-        var tr=document.createElement('tr');
-        tr.innerHTML=
-          '<td><div class="cnum">Chapter '+(i+1)+'</div><div class="cname">'+chapShort(i)+'</div></td>'+
-          '<td><div class="cbar"><i style="width:'+p+'%"></i></div></td>'+
-          '<td class="n" style="font-weight:600">'+fmt(p)+'%</td>'+
-          '<td class="n">'+slTxt+'</td>'+
-          '<td class="n">'+f1+'/'+decks.length+'</td>'+
-          '<td class="n">'+f2+'/'+decks.length+'</td>'+
-          '<td class="n">'+v+'/'+decks.length+'</td>';
-        tb.appendChild(tr);
-      })(ACTIVE[ai]);
-    }
+  /* ---------------- render: module table ---------------- */
+  function zones(p){
+    var filled=Math.round(pct(p)/10), h='<div class="zwrap"><div class="zones'+(pct(p)>=100?' full':'')+'">';
+    for(var i=0;i<10;i++) h+='<div class="z'+(i<filled?' on':'')+'"></div>';
+    h+='</div><span class="zpct'+(pct(p)>=100?' full':'')+'">'+
+       (pct(p)>=100?'✓':(pct(p)===0?'–':pct(p)+'%'))+'</span></div>';
+    return h;
+  }
+  function fbCell(v){
+    var p=pct(v);
+    return '<div class="fbcell"><div class="fbbar"><i style="width:'+p+'%"></i></div>'+
+           '<span class="fbnum">'+(p===0?'–':p)+'</span></div>';
+  }
+  function chk(v){ return '<span class="chk'+(truthy(v)?' on':'')+'">✓</span>'; }
+  function dpCell(m){
+    var st=dstate(m), h='<div class="dp'+(st>=DP_STATES.length-1?' done':'')+'" title="Design proposal: '+DP_STATES[st]+'">';
+    for(var k=1;k<DP_STATES.length;k++) h+='<span class="dpstep'+(k<=st?' on':'')+'">'+DP_SHORT[k]+'</span>';
+    return h+'</div>';
+  }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>]/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+
+  function langRow(d,L,base){
+    var v=langOf(d.row,L);
+    var t=document.createElement('tr'); t.className='langrow';
+    t.innerHTML=
+      '<td><div class="lname">'+L+(L===base?'<span class="basetag">base</span>':'')+'</div></td>'+
+      '<td class="slides"><span class="dash">·</span></td>'+
+      '<td></td>'+
+      '<td>'+zones(v.pct)+'</td>'+
+      '<td>'+fbCell(v.fb1)+'</td>'+
+      '<td>'+fbCell(v.fb2)+'</td>'+
+      '<td class="c">'+chk(v.final)+'</td>'+
+      '<td></td>'+
+      '<td>'+dateCell(v.delivery)+'</td>'+
+      '<td>'+dateCell(v.review)+'</td>'+
+      '<td class="c">'+chk(v.compliance)+'</td>';
+    return t;
+  }
+  function delivPct(d){
+    return avg(LEAVES.filter(function(l){ return l.row===d.row; }), false);
+  }
+  function buildBody(){
+    var tb=document.getElementById('modBody'); tb.innerHTML='';
+    modules.forEach(function(m){
+      var subs=subsOf(m), base=baseLang(m), p=modPct(m), net=0;
+      (subs||[m]).forEach(function(r){ net+=netOf(r); });
+      var tr=document.createElement('tr'); tr.className='modrow';
+      tr.innerHTML=
+        '<td><div class="mname">'+esc(m.name)+'</div></td>'+
+        '<td class="slides"><b>'+(net||'&mdash;')+'</b><small>'+
+          (m.bruto?esc(m.bruto)+' gross':'&nbsp;')+'</small></td>'+
+        '<td class="c">'+dpCell(m)+'</td>'+
+        '<td>'+zones(p)+'</td>'+
+        '<td colspan="2" class="basenote">base '+esc(base)+'</td>'+
+        '<td></td>'+
+        '<td>'+dateCell(m.briefing)+'</td>'+
+        '<td colspan="3"></td>';
+      tb.appendChild(tr);
+      var LA=activeLangs();
+      if(!subs){ LA.forEach(function(L){ tb.appendChild(langRow({row:m,mod:m},L,base)); }); return; }
+      subs.forEach(function(r){
+        var d={row:r,mod:m}, dp=delivPct(d);
+        var t=document.createElement('tr'); t.className='subrow';
+        t.innerHTML=
+          '<td><div class="sname">'+esc(r.label)+'</div></td>'+
+          '<td class="slides">'+(netOf(r)||'<span class="dash">&mdash;</span>')+'</td>'+
+          '<td></td>'+
+          '<td>'+zones(dp)+'</td>'+
+          '<td colspan="3"></td>'+
+          '<td>'+dateCell(r.briefing)+'</td>'+
+          '<td colspan="3"></td>';
+        tb.appendChild(t);
+        LA.forEach(function(L){ tb.appendChild(langRow(d,L,base)); });
+      });
+    });
   }
 
-  /* ---------------- table view ---------------- */
-  function buildTable(){
-    var hd=document.getElementById('tvHead'); hd.innerHTML='';
-    var cols=['Segment','Audience','Language','Lang. weight','Design'];
-    ACTIVE.forEach(function(i){ cols.push('Ch '+(i+1)+' %'); });
-    cols.push('Deck %','Slides','FB1','FB2','Validated');
-    cols.forEach(function(t,idx){ var th=document.createElement('th');
-      th.textContent=t; if(idx>2) th.className='n'; hd.appendChild(th); });
-    var tb=document.getElementById('tvBody'); tb.innerHTML='';
-    visDecks().forEach(function(d){
+  /* ---------------- render: dates ---------------- */
+  function buildDates(){
+    var rows=[];
+    function push(kind,raw,cls,who,net,p,lang){
+      if(raw===undefined||raw===null||raw==='') return;
+      rows.push({kind:kind,raw:raw,when:parseDate(raw),cls:cls,who:who,net:net,pct:p,lang:lang||''});
+    }
+    modules.forEach(function(m){
+      var subs=subsOf(m), base=baseLang(m);
+      push('Briefing',m.briefing,'deliver',m.name,subs?0:netOf(m),Math.round(modPct(m)),'');
+      (subs||[]).forEach(function(r){
+        push('Briefing',r.briefing,'deliver',m.name+' · '+r.label,netOf(r),
+             Math.round(delivPct({row:r,mod:m})),'');
+      });
+      (subs||[m]).forEach(function(r){
+        var who=(subs? m.name+' · '+r.label : m.name);
+        activeLangs().forEach(function(L){
+          var v=langOf(r,L);
+          push('Delivery',v.delivery,'deliver',who,netOf(r),pct(v.pct),L);
+          push('Review',v.review,'review',who,netOf(r),pct(v.pct),L);
+        });
+      });
+    });
+    rows.sort(function(a,b){
+      if(a.when&&b.when) return a.when-b.when;
+      if(a.when) return -1; if(b.when) return 1;
+      return String(a.raw).localeCompare(String(b.raw));
+    });
+    var tb=document.getElementById('dlBody'); tb.innerHTML='';
+    if(!rows.length){
+      tb.innerHTML='<tr><td colspan="5" style="padding:22px;color:var(--muted)">No dates recorded yet.</td></tr>';
+      return;
+    }
+    rows.forEach(function(r){
       var tr=document.createElement('tr');
-      function td(t,n){ var e=document.createElement('td'); e.textContent=t; if(n) e.className='n'; tr.appendChild(e); }
-      td(segLabel(d.seg)); td(d.aud); td(d.lang); td('×'+(Math.round(d.w*100)/100),true); td(DP_STATES[dstate(d.gid)],true);
-      var f1=0,f2=0,v=0;
-      ACTIVE.forEach(function(i){ var c=cell(d.id,i); td(c.p+'%',true);
-        if(c.f1===2)f1++; if(c.f2===2)f2++; if(c.v)v++; });
-      td(fmt(deckPct(d))+'%',true); td(groupSlides(d.gid)||'—',true);
-      td(f1+'/'+NACT,true); td(f2+'/'+NACT,true); td(v+'/'+NACT,true);
+      tr.innerHTML='<td>'+dateCell(r.raw)+'</td>'+
+        '<td><span class="pill '+r.cls+'">'+r.kind+'</span>'+
+          (r.lang?' <span class="langtag">'+r.lang+'</span>':'')+'</td>'+
+        '<td>'+esc(r.who)+'</td>'+
+        '<td class="slides">'+(r.net||'<span class="dash">&mdash;</span>')+'</td>'+
+        '<td>'+(r.pct>=100?'<span class="dt past">done</span>':
+                r.pct>0?'<span class="dt">'+r.pct+'% klaar</span>':
+                '<span class="dash">not started</span>')+'</td>';
       tb.appendChild(tr);
     });
   }
 
-  /* ---------------- hero ---------------- */
+  /* ---------------- hero + weighting chip ---------------- */
   function buildHero(){
-    var p=wavg(decks), k=counts();
+    var p=overall(), k=counts();
     document.getElementById('heroPct').textContent=fmt(p);
     document.getElementById('heroBar').style.width=p+'%';
     document.getElementById('doneCount').textContent=k.done;
-    document.getElementById('chapTotal').textContent=k.n;
-    document.getElementById('deckTotal').textContent=decks.length;
-    document.getElementById('dpCount').textContent=k.dpOk+'/'+k.ng;
-    document.getElementById('valCount').textContent=k.val;
-    document.getElementById('slideCount').textContent=k.slides||'—';
-    document.getElementById('pipeNote').textContent=
-      'how far the '+k.n+' chapters and '+k.ng+' design proposals have moved through each stage';
-    document.getElementById('chapNote').textContent='across all '+decks.length+' variants';
-    document.getElementById('updStamp').textContent=DATA.updated;
-    document.getElementById('wNote').textContent=BW;
+    document.getElementById('rowTotal').textContent=k.n;
+    document.getElementById('dpCount').textContent=k.dpOk+'/'+k.nm;
+    document.getElementById('compCount').textContent=k.comp;
+    document.getElementById('slideCount').textContent=k.net||'—';
+    document.getElementById('brutoCount').textContent=k.bruto||'—';
+    document.getElementById('updStamp').textContent=DATA.updated||'—';
+    document.getElementById('dpwNote').textContent=DP_SLIDES;
+    document.getElementById('bwNote').textContent=BW;
+    document.getElementById('langCount').textContent=LANGS.length;
   }
-
-  function renderAll(){
-    SLIDES_OK = slidesComplete();
-    buildHero(); buildPipe(); buildTiles(); buildBody(); buildChap(); buildTable();
-    applySW();
-  }
-
-  /* ---------------- controls ---------------- */
-  function applyLock(){
-    var b=document.getElementById('lockBtn');
-    b.setAttribute('aria-pressed', locked?'true':'false');
-    b.innerHTML = locked ? '🔒 <span>Read-only</span>' : '🔓 <span>Editing on</span>';
-    document.getElementById('matrixNote').textContent = locked
-      ? 'read-only view'
-      : 'click a zone to set progress · click 1 / 2 / ✓ for feedback and validation · slide counts sit on the audience row';
-  }
-  document.getElementById('lockBtn').onclick=function(){ locked=!locked; applyLock(); renderAll(); };
-
   function applySW(){
-    var b=document.getElementById('swBtn');
-    var stalled = SW && !SLIDES_OK;      /* asked for slide weighting, data won't support it */
+    var b=document.getElementById('wBtn'), stalled = SW && !SLIDES_OK;
     b.setAttribute('aria-pressed', SW?'true':'false');
     b.classList.toggle('warn', stalled);
-    b.innerHTML = stalled ? '⚠ <span>Slide counts incomplete</span>'
+    b.innerHTML = stalled ? '⚠ <span>Net slides incomplete</span>'
                 : SW      ? '⚖ <span>Slide-weighted</span>'
-                          : '⚖ <span>Equal chapters</span>';
+                          : '⚖ <span>Equal weight</span>';
     b.title = stalled
-      ? 'Slide weighting is switched on but some chapters have no slide count, so every chapter '
-        + 'is being counted equally instead. Fill in the Slides tab to enable it.'
-      : SW ? 'Chapters count in proportion to their slide count — click for equal chapters'
-           : 'All five chapters count equally — click to weight by slide count';
-    document.getElementById('wNote2').textContent = stalled
-      ? 'slide counts incomplete — falling back to equal chapters, weighted by base language'
-      : SW ? 'weighted by slide volume and base language — see the notes under Data'
-           : 'weighted by base language, all chapters equal — see the notes under Data';
+      ? 'Slide weighting is on but some deliverables have no net slide count, so every row is '
+        + 'counted equally instead. Fill in column D to enable it.'
+      : SW ? 'Deliverables count in proportion to their net slide count — click for equal weight'
+           : 'Every deliverable counts equally — click to weight by net slide count';
+    document.getElementById('modNote').textContent = stalled
+      ? 'net slide counts incomplete — every deliverable counted equally'
+      : SW ? 'weighted by net slide count · subsections roll up into their module'
+           : 'every deliverable counted equally · subsections roll up into their module';
   }
-  document.getElementById('swBtn').onclick=function(){ SW=!SW; applySW(); renderAll(); };
-
-  document.getElementById('themeBtn').onclick=function(){
-    var isDark=document.documentElement.getAttribute('data-theme')==='dark';
-    document.documentElement.setAttribute('data-theme', isDark?'light':'dark');
-    this.innerHTML = isDark ? '◐ <span>Dark</span>' : '◑ <span>Light</span>';
-  };
-
-  document.getElementById('tblBtn').onclick=function(){
-    var el=document.getElementById('tableview'), on=el.classList.toggle('show');
-    this.setAttribute('aria-pressed', on?'true':'false');
-  };
-
-  function download(name,content,type){
-    var blob=new Blob([content],{type:type});
-    var a=document.createElement('a');
-    a.href=URL.createObjectURL(blob); a.download=name;
-    document.body.appendChild(a); a.click();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
-    dirty=false; document.getElementById('dirty').classList.remove('show');
-  }
-  function today(){ var d=new Date();
-    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-  function snapshot(lockIt){
-    var o=JSON.parse(JSON.stringify(DATA));
-    o.slides={}; o.design={};
-    groups.forEach(function(g){ o.slides[g.id]=slideRow(g.id).slice(); o.design[g.id]=dstate(g.id); });
-    o.cells={};
-    decks.forEach(function(d){
-      o.cells[d.id]=[];
-      for(var i=0;i<NCH;i++){ var c=cell(d.id,i); o.cells[d.id].push({p:c.p,f1:c.f1,f2:c.f2,v:c.v}); }
+  /* Language chips. Filtering narrows every figure on the page — hero,
+     pipeline, tiles, table and dates — so picking EN shows the EN picture
+     rather than the whole project with rows hidden. Design proposals are the
+     exception: one per module, shared across all three languages. */
+  function buildFilters(){
+    var host=document.getElementById('langFilter');
+    if(!host) return;
+    if(!LFILTER){ LFILTER={}; LANGS.forEach(function(L){ LFILTER[L]=true; }); }
+    host.innerHTML='';
+    LANGS.forEach(function(L){
+      var b=document.createElement('button');
+      b.className='f'; b.textContent=L;
+      b.setAttribute('aria-pressed', LFILTER[L]?'true':'false');
+      b.onclick=function(){
+        var on=LANGS.filter(function(x){ return LFILTER[x]; });
+        if(LFILTER[L] && on.length===1) return;      /* never hide everything */
+        LFILTER[L]=!LFILTER[L];
+        renderAll();
+      };
+      host.appendChild(b);
     });
-    o.updated=today(); o.locked=!!lockIt; o.slideWeighting=SW;
-    return o;
+    var on=activeLangs();
+    var note=document.getElementById('filterNote');
+    if(note) note.textContent = (on.length===LANGS.length)
+      ? 'showing all ' + LANGS.length + ' language versions'
+      : 'showing ' + on.join(' + ') + ' only — every figure on this page reflects that';
   }
-  document.getElementById('dlJson').onclick=function(){
-    download('MyGuide-progress-'+today()+'.json', JSON.stringify(snapshot(false),null,2),'application/json');
-  };
-  document.getElementById('dlHtml').onclick=function(){
-    var node=document.getElementById('myguide-data'), keep=node.textContent;
-    node.textContent=JSON.stringify(snapshot(true),null,2);
-    var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-    node.textContent=keep;
-    download('MyGuide-dashboard-'+today()+'.html', html,'text/html');
-  };
-  /* ---------------- import from Excel ----------------
-     The SharePoint workbook is the master record. Two sheets are read:
-       Progress — one row per deck x chapter: Segment, Audience, Language,
-                  Chapter, Progress %, Feedback 1, Feedback 2, Validated
-       Slides   — one row per segment x audience x chapter: Segment, Audience,
-                  Chapter, Slides
-       Design   — one row per segment x audience: Segment, Audience, Status
-     Columns are matched by header name, so extra columns and reordering are
-     fine; only the names matter. SheetJS is fetched on first use rather than
-     bundled, so the dashboard stays a single small file.                    */
-  /* --- minimal .xlsx reader ------------------------------------------
-     An .xlsx is a ZIP of XML. Rather than pull in a 400 KB library from a
-     CDN — which a corporate network may well block, and which would bloat
-     the hosted copy for every visitor — we read the archive directly using
-     the browser's own DecompressionStream and DOMParser. A few KB, no
-     network, works offline.                                             */
+  function renderAll(){
+    recompute(); buildFilters(); buildHero(); buildPipe(); buildTiles();
+    buildBody(); buildDates(); applySW(); reportHeight();
+  }
   function utf8(bytes){
     return (typeof TextDecoder!=='undefined') ? new TextDecoder('utf-8').decode(bytes)
          : decodeURIComponent(escape(String.fromCharCode.apply(null,bytes)));
@@ -1144,46 +1628,14 @@
       });
   }
 
+  /* ---------------- Excel import ----------------
+     One sheet, one row per deliverable. A row with column A filled starts a new
+     module; rows after it with only a Briefing content entry are its
+     subsections. Columns are matched by header name, so extra columns and a
+     different order are both fine.                                           */
   function norm(v){ return String(v==null?'':v).toLowerCase().replace(/[^a-z0-9]/g,''); }
-  function matchOne(v,list){
-    var n=norm(v);
-    for(var i=0;i<list.length;i++) if(norm(list[i])===n) return list[i];
-    return null;
-  }
-  function toPct(v){
-    if(v==null||v==='') return null;
-    var n = (typeof v==='number') ? v : parseFloat(String(v).replace('%','').replace(',','.'));
-    if(isNaN(n)) return null;
-    if(n>0 && n<=1) n*=100;              /* a cell formatted as 80% arrives as 0.8 */
-    n=Math.round(n/10)*10;
-    return Math.max(0,Math.min(100,n));
-  }
-  function toFb(v){
-    if(v==null||v==='') return 0;
-    if(typeof v==='number') return (v===1||v===2)? v : 0;
-    var n=norm(v);
-    if(n.indexOf('process')>-1||n==='done'||n==='2'||n.indexOf('verwerkt')>-1) return 2;
-    if(n.indexOf('review')>-1||n==='1'||n.indexOf('nazicht')>-1||n.indexOf('lopend')>-1) return 1;
-    return 0;
-  }
-  function toDp(v){
-    if(v==null||v==='') return 0;
-    if(typeof v==='number') return (v>=0&&v<DP_STATES.length)? v : 0;
-    var n=norm(v);
-    if(n.indexOf('approv')>-1||n.indexOf('goedgekeurd')>-1||n==='3') return 3;
-    if(n.indexOf('submit')>-1||n.indexOf('ingediend')>-1||n==='2') return 2;
-    if(n.indexOf('draft')>-1||n.indexOf('ontwerp')>-1||n==='1') return 1;
-    return 0;
-  }
-  function toBool(v){
-    if(v===true) return true;
-    if(typeof v==='number') return v===1;
-    var n=norm(v);
-    return n==='yes'||n==='y'||n==='true'||n==='x'||n==='1'||n==='ja'||n==='oui';
-  }
   function headerMap(row){
-    var m={};
-    Object.keys(row).forEach(function(k){ m[norm(k)]=k; });
+    var m={}; Object.keys(row).forEach(function(k){ m[norm(k)]=k; });
     return function(){
       for(var i=0;i<arguments.length;i++){
         var want=norm(arguments[i]);
@@ -1193,14 +1645,35 @@
       return null;
     };
   }
-  function pickSheet(wb,name,needed){
-    var exact=wb.names.filter(function(s){ return norm(s)===norm(name) && (wb.rows[s]||[]).length; });
-    if(exact.length) return exact[0];
-    for(var i=0;i<wb.names.length;i++){
-      var rows=wb.rows[wb.names[i]]||[];
-      if(!rows.length) continue;
-      var get=headerMap(rows[0]);
-      if(needed.every(function(c){ return !!get(c); })) return wb.names[i];
+  function toPct(v){
+    if(v==null||v==='') return 0;
+    var n=(typeof v==='number')?v:parseFloat(String(v).replace('%','').replace(',','.'));
+    if(isNaN(n)) return 0;
+    if(n>0&&n<=1) n*=100;
+    return Math.max(0,Math.min(100,Math.round(n)));
+  }
+  function toInt(v){
+    if(v==null||v==='') return 0;
+    var n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));
+    return isNaN(n)?0:Math.max(0,Math.round(n));
+  }
+  function toDp(v){
+    if(v==null||v==='') return 0;
+    if(typeof v==='number') return (v>=0&&v<DP_STATES.length)?v:0;
+    var n=norm(v);
+    if(n.indexOf('approv')>-1||n.indexOf('goedgekeurd')>-1||n==='3') return 3;
+    if(n.indexOf('submit')>-1||n.indexOf('ingediend')>-1||n==='2') return 2;
+    if(n.indexOf('draft')>-1||n.indexOf('ontwerp')>-1||n==='1') return 1;
+    return 0;
+  }
+  function cellStr(v){ return (v==null)?'':(typeof v==='number'?v:String(v).trim()); }
+
+  function pickSheet(wb){
+    var names=wb.names.filter(function(s){ return (wb.rows[s]||[]).length; });
+    for(var i=0;i<names.length;i++) if(norm(names[i])==='modules') return names[i];
+    for(var j=0;j<names.length;j++){
+      var g=headerMap(wb.rows[names[j]][0]);
+      if(g('module') && g('briefingcontent')) return names[j];
     }
     return null;
   }
@@ -1208,213 +1681,192 @@
     document.getElementById('impMsg').innerHTML='<div class="box'+(bad?' bad':'')+'">'+html+'</div>';
   }
   function importWorkbook(wb){
-    var pName=pickSheet(wb,'Progress',['segment','audience','language','chapter']);
-    var sName=pickSheet(wb,'Slides',['segment','audience','chapter','slides']);
-    if(!pName){
-      showImport('<b>No Progress sheet found.</b> The workbook needs a sheet with Segment, Audience, '+
-                 'Language and Chapter columns. Sheets seen: '+wb.names.join(', ')+'.',true);
+    var sheet=pickSheet(wb);
+    if(!sheet){
+      showImport('<b>No Modules sheet found.</b> The workbook needs a sheet with a Module column '+
+                 'and a Briefing content column. Sheets seen: '+wb.names.join(', ')+'.',true);
       return;
     }
-    var nP=0,nS=0,bad=[];
-    var newCells={}, newSlides={};
-
-    var prows=wb.rows[pName]||[];
-    if(prows.length){
-      var g=headerMap(prows[0]);
-      var cSeg=g('segment'), cAud=g('audience'), cLang=g('language'), cCh=g('chapter'),
-          cP=g('progress','progress%','percent'), cF1=g('feedback1','fb1'),
-          cF2=g('feedback2','fb2'), cV=g('validated','validation');
-      prows.forEach(function(row,ix){
-        var seg=matchOne(row[cSeg],SEG), aud=matchOne(row[cAud],AUD), lang=matchOne(row[cLang],LANG);
-        var ch=parseInt(row[cCh],10);
-        if(!seg||!aud||!lang||!(ch>=1&&ch<=NCH)){
-          /* Only complain about rows that were clearly meant to be data. A note or
-             blank spacer under the table has nothing in the language/chapter cells,
-             so it is skipped in silence rather than reported as an error.        */
-          var looksLikeData = String(row[cSeg]||'').trim()!=='' &&
-                              (String(row[cLang]||'').trim()!=='' || String(row[cCh]||'').trim()!=='');
-          if(looksLikeData && bad.length<6)
-            bad.push('Progress row '+(ix+2)+': could not match "'+
-                     [row[cSeg],row[cAud],row[cLang],row[cCh]].join(' / ')+'"');
-          return;
+    var rows=wb.rows[sheet]||[];
+    if(!rows.length){ showImport('<b>The Modules sheet is empty.</b>',true); return; }
+    var g=headerMap(rows[0]);
+    /* Each language block repeats the same field names, so a plain header map
+       would collide. Match them positionally instead: find the first column of
+       each block by its "<LANG> % klaar" style header, or fall back to the
+       block layout when the banner row was flattened away. */
+    var keys=Object.keys(rows[0]);
+    var LANGCOL={};
+    LANGS.forEach(function(L){
+      LANGCOL[L]={};
+      [['pct','klaar'],['fb1','fb1'],['fb2','fb2'],['fin','final'],
+       ['deliv','delivery'],['rev','review'],['comp','compliance']].forEach(function(f){
+        for(var i=0;i<keys.length;i++){
+          var n=norm(keys[i]);
+          if(n.indexOf(norm(L))===0 && n.indexOf(norm(f[1]))>-1){ LANGCOL[L][f[0]]=keys[i]; return; }
         }
-        var id=aud+'|'+lang+'|'+seg, i=ch-1;
-        if(!newCells[id]) newCells[id]=[];
-        var p=cP? toPct(row[cP]) : null;
-        newCells[id][i]={ p: p==null?0:p,
-                          f1: cF1? toFb(row[cF1]) : 0,
-                          f2: cF2? toFb(row[cF2]) : 0,
-                          v:  cV ? toBool(row[cV]) : false };
-        nP++;
       });
-    }
-
-    if(sName){
-      var srows=wb.rows[sName]||[];
-      if(srows.length){
-        var gs=headerMap(srows[0]);
-        var sSeg=gs('segment'), sAud=gs('audience'), sCh=gs('chapter'), sSl=gs('slides','slide');
-        srows.forEach(function(row,ix){
-          var seg=matchOne(row[sSeg],SEG), aud=matchOne(row[sAud],AUD);
-          var ch=parseInt(row[sCh],10);
-          if(!seg||!aud||!(ch>=1&&ch<=NCH)) return;
-          var n=parseInt(row[sSl],10); if(isNaN(n)) n=0;
-          var gid=aud+'|'+seg;
-          if(!newSlides[gid]) newSlides[gid]=new Array(NCH).fill(0);
-          newSlides[gid][ch-1]=Math.max(0,Math.min(999,n));
-          nS++;
-        });
-      }
-    }
-
-    var nD=0, newDesign={};
-    var dName=pickSheet(wb,'Design',['segment','audience','status']);
-    if(dName){
-      var drows=wb.rows[dName]||[];
-      if(drows.length){
-        var gd=headerMap(drows[0]);
-        var dSeg=gd('segment'), dAud=gd('audience'), dSt=gd('status','designproposal','design');
-        drows.forEach(function(row){
-          var seg=matchOne(row[dSeg],SEG), aud=matchOne(row[dAud],AUD);
-          if(!seg||!aud) return;
-          newDesign[aud+'|'+seg]=dSt? toDp(row[dSt]) : 0;
-          nD++;
-        });
-      }
-    }
-
-    if(!nP){
-      showImport('<b>Nothing imported.</b> The Progress sheet was found but no row matched a known deck. '+
-                 'Check that Segment reads Private/Priority, Audience reads Individual/Professional and '+
-                 'Language reads NL/FR/EN.',true);
+    });
+    var C={ mod:g('module'),
+            bruto:g('aantalslidesbruto','slidesbruto','bruto'),
+            netto:g('aantalslidesnetto','slidesnetto','netto'),
+            design:g('designproposal','design'), base:g('basetaal','baselanguage','base'),
+            brief:g('briefing'), bcont:g('briefingcontent') };
+    if(!C.mod){
+      showImport('<b>No Module column found.</b> Column headers seen: '+
+                 Object.keys(rows[0]).join(', ')+'.',true);
       return;
     }
-
-    /* fill any gaps so a partial workbook does not leave stale values behind */
-    decks.forEach(function(d){
-      if(!newCells[d.id]) newCells[d.id]=[];
-      for(var i=0;i<NCH;i++) if(!newCells[d.id][i]) newCells[d.id][i]={p:0,f1:0,f2:0,v:false};
+    function common(row){
+      var o={ netto:C.netto?toInt(row[C.netto]):0,
+              briefing:C.brief?cellStr(row[C.brief]):'',
+              langs:{} };
+      LANGS.forEach(function(L){
+        var m=LANGCOL[L]||{};
+        o.langs[L]={ pct:m.pct?toPct(row[m.pct]):0,
+                     fb1:m.fb1?toPct(row[m.fb1]):0,
+                     fb2:m.fb2?toPct(row[m.fb2]):0,
+                     final:m.fin?truthy(row[m.fin]):false,
+                     delivery:m.deliv?cellStr(row[m.deliv]):'',
+                     review:m.rev?cellStr(row[m.rev]):'',
+                     compliance:m.comp?truthy(row[m.comp]):false };
+      });
+      return o;
+    }
+    var out=[], cur=null, nm=0, ns=0, skipped=0;
+    rows.forEach(function(row){
+      var name=C.mod?String(row[C.mod]==null?'':row[C.mod]).trim():'';
+      var label=C.bcont?String(row[C.bcont]==null?'':row[C.bcont]).trim():'';
+      if(name){
+        cur=common(row);
+        cur.name=name;
+        cur.bruto=C.bruto?toInt(row[C.bruto]):0;
+        cur.design=C.design?toDp(row[C.design]):0;
+        var bl=C.base?String(row[C.base]||'').trim().toUpperCase():'';
+        cur.base=(LANGS.indexOf(bl)>-1)?bl:LANGS[0];
+        cur.subs=[];
+        out.push(cur); nm++;
+        if(label){ var f=common(row); f.label=label; cur.subs.push(f); ns++; }
+        return;
+      }
+      if(!cur){ if(label) skipped++; return; }
+      if(!label) return;                       /* blank spacer row */
+      var s=common(row); s.label=label;
+      cur.subs.push(s); ns++;
     });
-    cells=newCells;
-    if(nS) { groups.forEach(function(g){ if(!newSlides[g.id]) newSlides[g.id]=new Array(NCH).fill(0); });
-             slides=newSlides; }
-    if(nD) { groups.forEach(function(g){ if(typeof newDesign[g.id]!=='number') newDesign[g.id]=0; });
-             design=newDesign; }
-    touch(); renderAll();
+    if(!nm){ showImport('<b>Nothing imported.</b> No row had a Module name in column A.',true); return; }
 
-    var bits=[];
-    if(nS) bits.push(nS+' slide values');
-    if(nD) bits.push(nD+' design proposals');
-    var msg='<b>Imported '+nP+' of '+(decks.length*NCH)+' workbook rows</b>'+
-            (bits.length? ', plus '+bits.join(' and ')+'.' : '.')+
-            (nS? '' : ' No Slides sheet found — slide counts left as they were.')+
-            (nD? '' : ' No Design sheet found — design proposals left as they were.')+
-            ' Now click <i>Export figures (.json)</i> and upload the result as <code>progress.json</code>.';
-    if(bad.length) msg+='<ul><li>'+bad.join('</li><li>')+'</li></ul>';
-    if(nP<decks.length*NCH) msg+='<div style="margin-top:5px">Rows that did not import were set to 0%.</div>';
-
-    /* An all-zero import nearly always means the Progress % column was blank or
-       renamed, not that the project really is at zero. Say so before it gets
-       exported and published over good figures. */
-    var nz=0;
-    decks.forEach(function(d){ for(var i2=0;i2<NCH;i2++) if(cell(d.id,i2).p>0) nz++; });
-    var warn = nz===0;
-    if(warn) msg='<b>Imported '+nP+' rows, but every chapter came through at 0%.</b> '+
-      'That usually means the <i>Progress %</i> column is blank or has been renamed — the importer '+
-      'looks for a header starting with "Progress". Check the workbook before exporting, or you will '+
-      'publish an empty dashboard.'+(bad.length?'<ul><li>'+bad.join('</li><li>')+'</li></ul>':'');
-    showImport(msg, warn || bad.length>0);
+    modules=out; DATA.modules=out;
+    renderAll();
+    var msg='<b>Imported '+nm+' modules and '+ns+' subsections.</b> '+
+            'Now click <i>Export figures (.json)</i> and upload the result as <code>progress.json</code>.';
+    if(skipped) msg+='<div style="margin-top:5px">'+skipped+' row(s) before the first module were ignored.</div>';
+    showImport(msg,false);
   }
+
   document.getElementById('upXlsx').onclick=function(){ document.getElementById('xlsxIn').click(); };
   document.getElementById('xlsxIn').onchange=function(e){
     var f=e.target.files[0]; e.target.value=''; if(!f) return;
     showImport('Reading <b>'+f.name+'</b>…');
     var r=new FileReader();
-    r.onerror=function(){ showImport('<b>Could not open that file.</b> If it lives in SharePoint, make sure it '+
-      'has finished syncing and is available offline rather than a cloud-only placeholder.',true); };
+    r.onerror=function(){ showImport('<b>Could not open that file.</b> If it lives in SharePoint, make '+
+      'sure it has finished syncing and is available offline rather than a cloud-only placeholder.',true); };
     r.onload=function(){
-      readXlsx(new Uint8Array(r.result))
-        .then(importWorkbook)
-        .catch(function(err){
-          showImport('<b>Could not read that workbook.</b> '+((err&&err.message)||'')+
-                     ' It must be a real .xlsx saved from Excel — not a .csv, an .xls, or a shortcut to an '+
-                     'online file.',true);
-        });
+      readXlsx(new Uint8Array(r.result)).then(importWorkbook).catch(function(err){
+        showImport('<b>Could not read that workbook.</b> '+((err&&err.message)||'')+
+                   ' It must be a real .xlsx saved from Excel — not a .csv or an .xls.',true);
+      });
     };
     r.readAsArrayBuffer(f);
   };
 
+  /* ---------------- export / import JSON ---------------- */
+  function download(name,content,type){
+    var blob=new Blob([content],{type:type}), a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download=name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
+  }
+  function today(){ var d=new Date();
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function snapshot(lockIt){
+    var o=JSON.parse(JSON.stringify(DATA));
+    o.modules=JSON.parse(JSON.stringify(modules));
+    o.updated=today(); o.locked=!!lockIt; o.slideWeighting=SW;
+    return o;
+  }
+  document.getElementById('dlJson').onclick=function(){
+    download('MyGuide-progress-'+today()+'.json', JSON.stringify(snapshot(false),null,2),'application/json');
+  };
+  document.getElementById('dlHtml').onclick=function(){
+    var node=document.getElementById('myguide-data'), keep=node.textContent;
+    node.textContent=JSON.stringify(snapshot(true),null,2);
+    var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+    node.textContent=keep;
+    download('MyGuide-dashboard-'+today()+'.html', html,'text/html');
+  };
   document.getElementById('upJson').onclick=function(){ document.getElementById('fileIn').click(); };
   document.getElementById('fileIn').onchange=function(e){
-    var f=e.target.files[0]; if(!f) return;
+    var f=e.target.files[0]; e.target.value=''; if(!f) return;
     var r=new FileReader();
     r.onload=function(){
       try{
         var o=JSON.parse(r.result);
-        if(o.cells){
-          cells=o.cells; slides=o.slides||{}; design=o.design||{}; DATA.updated=o.updated||DATA.updated;
-          if(typeof o.slideWeighting==='boolean'){ SW=o.slideWeighting; applySW(); }
-          dirty=false; document.getElementById('dirty').classList.remove('show'); renderAll();
-        } else alert('That file has no "cells" block — is it a MyGuide export?');
-      }catch(err){ alert('Could not read that file as valid JSON.'); }
+        if(o.modules){ modules=o.modules; DATA.modules=o.modules;
+          DATA.updated=o.updated||DATA.updated;
+          if(typeof o.slideWeighting==='boolean') SW=o.slideWeighting;
+          renderAll(); showImport('<b>Loaded '+o.modules.length+' modules</b> from '+f.name+'.',false); }
+        else showImport('That file has no "modules" block — is it a MyGuide export?',true);
+      }catch(err){ showImport('Could not read that file as valid JSON.',true); }
     };
-    r.readAsText(f); e.target.value='';
+    r.readAsText(f);
   };
-  window.addEventListener('beforeunload',function(e){ if(dirty){ e.preventDefault(); e.returnValue=''; } });
+
+  /* ---------------- controls ---------------- */
+  document.getElementById('wBtn').onclick=function(){ SW=!SW; renderAll(); };
+  document.getElementById('themeBtn').onclick=function(){
+    var isDark=document.documentElement.getAttribute('data-theme')==='dark';
+    document.documentElement.setAttribute('data-theme', isDark?'light':'dark');
+    this.innerHTML = isDark ? '◐ <span>Dark</span>' : '◑ <span>Light</span>';
+  };
 
   /* ---------------- external data + iframe auto-height ---------------- */
-  function adoptSnapshot(o){
-    if(!o || !o.cells) return false;
-    cells  = o.cells;
-    slides = o.slides || {};
-    design = o.design || {};
-    if(o.updated) DATA.updated = o.updated;
-    if(typeof o.slideWeighting==='boolean'){ SW=o.slideWeighting; applySW(); }
-    if(typeof o.baseWeight==='number' && o.baseWeight>0){
-      BW=o.baseWeight;
-      decks.forEach(function(d){ d.w = d.base ? BW : 1; });
-    }
+  function adopt(o){
+    if(!o||!o.modules) return false;
+    modules=o.modules; DATA.modules=o.modules;
+    if(o.updated) DATA.updated=o.updated;
+    if(typeof o.slideWeighting==='boolean') SW=o.slideWeighting;
+    if(typeof o.designProposalSlides==='number') DP_SLIDES=o.designProposalSlides;
     return true;
   }
   function loadExternal(){
-    if(!DATAURL || !window.fetch) return;
+    if(!DATAURL||!window.fetch) return;
     fetch(DATAURL,{cache:'no-store'})
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(o){
-        if(adoptSnapshot(o)){
-          renderAll();
-          document.getElementById('srcNote').textContent =
-            'Figures loaded from ' + DATAURL + ' · last updated ' + DATA.updated + '.';
-        }
-      })
-      .catch(function(){
-        /* no external file (or opened straight from disk) — the figures baked
-           into this file are used instead, which is the normal local case. */
-        if(EMBED) document.getElementById('srcNote').textContent =
-          'Figures baked into this page · last updated ' + DATA.updated + '.';
-      })
+      .then(function(o){ if(adopt(o)){ renderAll();
+        document.getElementById('srcNote').textContent=
+          'Figures loaded from '+DATAURL+' · last updated '+DATA.updated+'.'; } })
+      .catch(function(){ if(EMBED) document.getElementById('srcNote').textContent=
+        'Figures baked into this page · last updated '+DATA.updated+'.'; })
       .then(reportHeight);
   }
-
   var lastH=0;
   function reportHeight(){
     if(!INFRAME) return;
     var h=Math.ceil(document.documentElement.getBoundingClientRect().height);
-    if(h && Math.abs(h-lastH)>1){
-      lastH=h;
-      try{ window.parent.postMessage({myguide:'height', height:h}, '*'); }catch(e){}
-    }
+    if(h&&Math.abs(h-lastH)>1){ lastH=h;
+      try{ window.parent.postMessage({myguide:'height',height:h},'*'); }catch(e){} }
   }
   if(INFRAME){
-    window.addEventListener('load', reportHeight);
-    window.addEventListener('resize', reportHeight);
+    window.addEventListener('load',reportHeight);
+    window.addEventListener('resize',reportHeight);
     if(window.ResizeObserver) new ResizeObserver(reportHeight).observe(document.body);
-    setInterval(reportHeight, 1000);
+    setInterval(reportHeight,1000);
   }
 
-  buildFilters(); buildHead(); applyLock(); applySW(); renderAll();
-  loadExternal(); reportHeight();
+  renderAll();
+  loadExternal();
 })();
+
 </script>
 </body>
 </html>
