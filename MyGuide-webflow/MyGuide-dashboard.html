@@ -133,8 +133,16 @@
   /* ---------- module table ---------- */
   .matrix{padding:2px 0 4px;overflow-x:auto}
   table{border-collapse:collapse;width:100%;min-width:1180px}
-  thead th{font-size:11px;font-weight:600;color:var(--ink-2);text-align:left;
-           padding:11px 9px 8px;border-bottom:1px solid var(--grid);vertical-align:bottom}
+  /* The header rides along as you scroll. `--stick` is the distance from the
+     top of this table's scroll box down to the top of whatever viewport the
+     reader is actually looking through — set in script, because in the Webflow
+     embed that viewport belongs to the parent page, not to us. A collapsed
+     border would be painted by the table rather than the cell and so would be
+     left behind, hence the inset shadow.                                      */
+  thead th{position:sticky;top:var(--stick,0px);z-index:4;background:var(--surface);
+           font-size:11px;font-weight:600;color:var(--ink-2);text-align:left;
+           padding:11px 9px 8px;vertical-align:bottom;
+           box-shadow:inset 0 -1px 0 var(--grid)}
   thead th.n{text-align:right}
   thead th.c{text-align:center}
   tbody tr{border-bottom:1px solid var(--grid)}
@@ -183,6 +191,7 @@
   .dl{padding:4px 0 6px;overflow-x:auto}
   .dl table{min-width:720px}
   .dl th,.dl td{padding:10px 14px;border-bottom:1px solid var(--grid);font-size:12.5px}
+  .dl th{border-bottom:none;box-shadow:inset 0 -1px 0 var(--grid)}
   .dl tr:last-child td{border-bottom:none}
   .dl th{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
   .pill{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
@@ -1040,7 +1049,7 @@
       <div class="hero-meta">
         <div><b id="doneCount">0</b> of <b id="rowTotal">—</b> deliverables at 100%</div>
         <div><b id="dpCount">0</b> design proposals approved · <b id="compCount">0</b> compliance-validated</div>
-        <div><b id="slideCount">—</b> net slides · <span id="brutoCount">—</span> gross · <span id="langCount">3</span> language versions</div>
+        <div><span id="netSeg"><b id="slideCount"></b> net slides · </span><span id="brutoCount"></span> gross · <span id="langCount">3</span> language versions</div>
         <div style="opacity:.72">updated <span id="updStamp">—</span></div>
       </div>
     </div>
@@ -1090,8 +1099,8 @@
       <div class="lg"><span class="swatch" style="background:var(--fill)"></span> % klaar (10 zones = 10% each)</div>
       <div class="lg"><span class="swatch" style="background:var(--brand-2)"></span> feedback round processed</div>
       <div class="lg"><span class="dp" style="display:inline-flex"><span class="dpstep on">D</span><span class="dpstep on">S</span><span class="dpstep">A</span></span> design proposal: draft → submitted → approved</div>
-      <div class="lg"><span class="dt late">05 Dec 2026</span> date passed, not finished</div>
-      <div class="lg"><span class="dt done">05 Dec 2026</span> date passed, delivered</div>
+      <div class="lg"><span class="dt late">05 Dec 2026</span> delivery date passed, not finished</div>
+      <div class="lg"><span class="dt done">05 Dec 2026</span> delivery date passed, delivered</div>
     </div>
   </section>
 
@@ -1276,18 +1285,20 @@
   }
   function isWeek(v){ return /\bw(ee)?k\b/i.test(String(v==null?'':v)); }
   function startOfDay(d){ return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
-  /* A date that has passed means one of two things, and they are opposites:
-     finished on time, or late. Colour follows the work, not just the calendar —
-     `done` is whether the thing this date belongs to has reached 100%. A date
-     still ahead of us is simply grey; nothing is read into it.               */
+  /* Only a deadline can be overdue. A delivery date that has passed means one
+     of two opposite things — delivered, or late — so its colour follows the
+     work rather than the calendar. A briefing is an event, not a deadline: it
+     happens and is simply in the past, so it stays neutral. Pass `done` only
+     for the dates that are deadlines; leave it out and the date is never
+     coloured.                                                                */
   function dateCell(v,done){
-    if(v===undefined||v===null||v==='') return '<span class="dash">&mdash;</span>';
+    if(v===undefined||v===null||v==='') return '';
     var d=parseDate(v), txt=String(v);
     if(d){
       txt=(isWeek(v)?'wk ':'')+d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
-      if(startOfDay(d) < startOfDay(new Date()))
+      if(done!==undefined && done!==null && startOfDay(d) < startOfDay(new Date()))
         return '<span class="dt '+(done?'done':'late')+'" title="'+
-               (done?'delivered':'date has passed and this is not at 100%')+'">'+txt+'</span>';
+               (done?'delivered':'delivery date has passed and this is not at 100%')+'">'+txt+'</span>';
     }
     return '<span class="dt">'+txt+'</span>';
   }
@@ -1352,13 +1363,13 @@
     var filled=Math.round(pct(p)/10), h='<div class="zwrap"><div class="zones'+(pct(p)>=100?' full':'')+'">';
     for(var i=0;i<10;i++) h+='<div class="z'+(i<filled?' on':'')+'"></div>';
     h+='</div><span class="zpct'+(pct(p)>=100?' full':'')+'">'+
-       (pct(p)>=100?'✓':(pct(p)===0?'–':pct(p)+'%'))+'</span></div>';
+       (pct(p)>=100?'✓':(pct(p)===0?'':pct(p)+'%'))+'</span></div>';
     return h;
   }
   function fbCell(v){
     var p=pct(v);
     return '<div class="fbcell"><div class="fbbar"><i style="width:'+p+'%"></i></div>'+
-           '<span class="fbnum">'+(p===0?'–':p)+'</span></div>';
+           '<span class="fbnum">'+(p===0?'':p)+'</span></div>';
   }
   function chk(v){ return '<span class="chk'+(truthy(v)?' on':'')+'">✓</span>'; }
   function dpCell(m){
@@ -1374,7 +1385,7 @@
     var t=document.createElement('tr'); t.className='langrow';
     t.innerHTML=
       '<td><div class="lname">'+L+(L===base?'<span class="basetag">base</span>':'')+'</div></td>'+
-      '<td class="slides"><span class="dash">·</span></td>'+
+      '<td class="slides"></td>'+
       '<td></td>'+
       '<td>'+zones(v.pct)+'</td>'+
       '<td>'+fbCell(v.fb1)+'</td>'+
@@ -1382,7 +1393,7 @@
       '<td class="c">'+chk(v.final)+'</td>'+
       '<td></td>'+
       '<td>'+dateCell(v.delivery,pct(v.pct)>=100)+'</td>'+
-      '<td>'+dateCell(v.review,pct(v.pct)>=100)+'</td>'+
+      '<td>'+dateCell(v.review)+'</td>'+
       '<td class="c">'+chk(v.compliance)+'</td>';
     return t;
   }
@@ -1397,13 +1408,13 @@
       var tr=document.createElement('tr'); tr.className='modrow';
       tr.innerHTML=
         '<td><div class="mname">'+esc(m.name)+'</div></td>'+
-        '<td class="slides"><b>'+(net||'&mdash;')+'</b><small>'+
+        '<td class="slides"><b>'+(net||'')+'</b><small>'+
           (m.bruto?esc(m.bruto)+' gross':'&nbsp;')+'</small></td>'+
         '<td class="c">'+dpCell(m)+'</td>'+
         '<td>'+zones(p)+'</td>'+
         '<td colspan="2" class="basenote">base '+esc(base)+'</td>'+
         '<td></td>'+
-        '<td>'+dateCell(m.briefing,p>=100)+'</td>'+
+        '<td>'+dateCell(m.briefing)+'</td>'+
         '<td colspan="3"></td>';
       tb.appendChild(tr);
       var LA=activeLangs();
@@ -1413,11 +1424,11 @@
         var t=document.createElement('tr'); t.className='subrow';
         t.innerHTML=
           '<td><div class="sname">'+esc(r.label)+'</div></td>'+
-          '<td class="slides">'+(netOf(r)||'<span class="dash">&mdash;</span>')+'</td>'+
+          '<td class="slides">'+(netOf(r)||'')+'</td>'+
           '<td></td>'+
           '<td>'+zones(dp)+'</td>'+
           '<td colspan="3"></td>'+
-          '<td>'+dateCell(r.briefing,dp>=100)+'</td>'+
+          '<td>'+dateCell(r.briefing)+'</td>'+
           '<td colspan="3"></td>';
         tb.appendChild(t);
         LA.forEach(function(L){ tb.appendChild(langRow(d,L,baseOf(r,m))); });
@@ -1460,11 +1471,11 @@
     }
     rows.forEach(function(r){
       var tr=document.createElement('tr');
-      tr.innerHTML='<td>'+dateCell(r.raw,r.pct>=100)+'</td>'+
+      tr.innerHTML='<td>'+dateCell(r.raw, r.kind==='Delivery' ? (r.pct>=100) : null)+'</td>'+
         '<td><span class="pill '+r.cls+'">'+r.kind+'</span>'+
           (r.lang?' <span class="langtag">'+r.lang+'</span>':'')+'</td>'+
         '<td>'+esc(r.who)+'</td>'+
-        '<td class="slides">'+(r.net||'<span class="dash">&mdash;</span>')+'</td>'+
+        '<td class="slides">'+(r.net||'')+'</td>'+
         '<td>'+(r.pct>=100?'<span class="dt past">done</span>':
                 r.pct>0?'<span class="dt">'+r.pct+'% klaar</span>':
                 '<span class="dash">not started</span>')+'</td>';
@@ -1481,8 +1492,11 @@
     document.getElementById('rowTotal').textContent=k.n;
     document.getElementById('dpCount').textContent=k.dpOk+'/'+k.nm;
     document.getElementById('compCount').textContent=k.comp;
-    document.getElementById('slideCount').textContent=k.net||'—';
-    document.getElementById('brutoCount').textContent=k.bruto||'—';
+    /* With no net count there is nothing to label, so the whole clause goes
+       rather than leaving a bare "net slides" with no number in front of it. */
+    document.getElementById('slideCount').textContent=k.net||'';
+    document.getElementById('netSeg').style.display=k.net?'':'none';
+    document.getElementById('brutoCount').textContent=k.bruto||'';
     document.getElementById('updStamp').textContent=DATA.updated||'—';
     document.getElementById('dpwNote').textContent=DP_SLIDES;
     document.getElementById('bwNote').textContent=BW;
@@ -1534,7 +1548,7 @@
   }
   function renderAll(){
     recompute(); buildFilters(); buildHero(); buildPipe(); buildTiles();
-    buildBody(); buildDates(); applySW(); reportHeight();
+    buildBody(); buildDates(); applySW(); placeHeads(); reportHeight();
   }
   function utf8(bytes){
     return (typeof TextDecoder!=='undefined') ? new TextDecoder('utf-8').decode(bytes)
@@ -1915,6 +1929,46 @@
         +'straight from disk rather than over the web.'; })
       .then(reportHeight);
   }
+  /* ---- sticky table headers -------------------------------------------
+     Both tables sit in a horizontally scrollable box, which makes that box
+     the scroll container the header sticks inside. Vertically that box never
+     scrolls — and in the Webflow embed neither does this document, because
+     the iframe is resized to its full height and the parent page does the
+     scrolling. So `top:0` would pin the header to a viewport nobody is
+     looking through.
+
+     Sticky is geometric rather than scroll-driven, though: it keeps the
+     element at least `top` from the top of its scroll box, clamped to the
+     table. So we feed it, as `top`, the distance down to the top of the
+     viewport the reader really has — our own scroll position when the page
+     is opened directly, or the offset the parent sends us when embedded.
+     The browser then clamps it to the table on its own, and the header is
+     released at the last row rather than floating over what follows.      */
+  var VTOP = 0;
+  function placeHeads(){
+    var wraps=document.querySelectorAll('.matrix,.dl');
+    for(var i=0;i<wraps.length;i++){
+      /* `top` on a sticky cell is measured from the scroll box's padding
+         edge, so the wrapper's own border and top padding have to come off —
+         otherwise rows show through the few pixels above the header.        */
+      var w=wraps[i], cs=getComputedStyle(w),
+          pad=w.clientTop+(parseFloat(cs.paddingTop)||0),
+          top=w.getBoundingClientRect().top+(window.scrollY||0)+pad;
+      w.style.setProperty('--stick',Math.max(0,VTOP-top)+'px');
+    }
+  }
+  function ownScroll(){ VTOP=window.scrollY||0; placeHeads(); }
+  if(INFRAME){
+    window.addEventListener('message',function(e){
+      var d=e.data;
+      if(!d||d.myguide!=='viewport'||typeof d.top!=='number'||!isFinite(d.top)) return;
+      VTOP=Math.max(0,d.top); placeHeads();
+    });
+  }else{
+    window.addEventListener('scroll',ownScroll,{passive:true});
+  }
+  window.addEventListener('resize',placeHeads);
+
   var lastH=0;
   function reportHeight(){
     if(!INFRAME) return;
