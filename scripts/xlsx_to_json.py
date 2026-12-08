@@ -242,6 +242,10 @@ def main():
     if not C['mod']:
         die('No Module column found. Headers seen: %s' % ', '.join(h for h in headers if h))
 
+    def read_base(row):
+        b = str(row.get(C['base']) or '').strip().upper() if C['base'] else ''
+        return b if b in LANGS else ''
+
     def common(row):
         o = {'netto': to_int(row.get(C['netto'])) if C['netto'] else 0,
              'briefing': cell_str(row.get(C['brief'])) if C['brief'] else '',
@@ -269,12 +273,11 @@ def main():
             cur['name'] = name
             cur['bruto'] = to_int(row.get(C['bruto'])) if C['bruto'] else 0
             cur['design'] = to_dp(row.get(C['design'])) if C['design'] else 0
-            bl = str(row.get(C['base']) or '').strip().upper() if C['base'] else ''
-            cur['base'] = bl if bl in LANGS else LANGS[0]
+            cur['base'] = read_base(row) or LANGS[0]
             cur['subs'] = []
             mods.append(cur)
             if label:
-                s = common(row); s['label'] = label
+                s = common(row); s['label'] = label; s['base'] = read_base(row)
                 cur['subs'].append(s); n_sub += 1
             continue
         if cur is None:
@@ -282,7 +285,7 @@ def main():
             continue
         if not label:
             continue
-        s = common(row); s['label'] = label
+        s = common(row); s['label'] = label; s['base'] = read_base(row)
         cur['subs'].append(s); n_sub += 1
 
     missing = [L for L in LANGS if not LANGCOL.get(L)]
