@@ -18,7 +18,7 @@
   ],
   "modules": [
     {
-      "netto": 0,
+      "netto": 100,
       "briefing": "Week van 7-dec",
       "langs": {
         "NL": {
@@ -127,11 +127,11 @@
       },
       "name": "AOM - Client Key Questions Private",
       "bruto": 350,
-      "design": 0,
+      "design": 3,
       "base": "NL",
       "subs": [
         {
-          "netto": 0,
+          "netto": 60,
           "briefing": "Week van 7-dec",
           "langs": {
             "NL": {
@@ -139,7 +139,7 @@
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "2026-12-15",
               "review": "",
               "compliance": false
             },
@@ -166,15 +166,15 @@
           "base": ""
         },
         {
-          "netto": 0,
+          "netto": 150,
           "briefing": "2026-10-23",
           "langs": {
             "NL": {
-              "pct": 0,
+              "pct": 100,
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "-",
               "review": "",
               "compliance": false
             },
@@ -198,10 +198,10 @@
             }
           },
           "label": "Hoe draag ik mijn vermogen over",
-          "base": ""
+          "base": "NL"
         },
         {
-          "netto": 0,
+          "netto": 60,
           "briefing": "Week van 21-dec",
           "langs": {
             "NL": {
@@ -209,7 +209,7 @@
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "2026-01-05",
               "review": "",
               "compliance": false
             },
@@ -236,7 +236,7 @@
           "base": ""
         },
         {
-          "netto": 0,
+          "netto": 60,
           "briefing": "Week van 7-dec",
           "langs": {
             "NL": {
@@ -244,7 +244,7 @@
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "2026-12-17",
               "review": "",
               "compliance": false
             },
@@ -271,7 +271,7 @@
           "base": ""
         },
         {
-          "netto": 0,
+          "netto": 60,
           "briefing": "Week van 14-dec",
           "langs": {
             "NL": {
@@ -279,7 +279,7 @@
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "2026-12-23",
               "review": "",
               "compliance": false
             },
@@ -306,7 +306,7 @@
           "base": ""
         },
         {
-          "netto": 0,
+          "netto": 60,
           "briefing": "Week van 4-jan",
           "langs": {
             "NL": {
@@ -314,7 +314,7 @@
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "2026-12-08",
               "review": "",
               "compliance": false
             },
@@ -376,11 +376,11 @@
       },
       "name": "AOM - Client Key Questions Professional",
       "bruto": 550,
-      "design": 0,
+      "design": 3,
       "base": "NL",
       "subs": [
         {
-          "netto": 0,
+          "netto": 60,
           "briefing": "Week van 7-dec",
           "langs": {
             "NL": {
@@ -388,7 +388,7 @@
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "2026-12-21",
               "review": "",
               "compliance": false
             },
@@ -415,7 +415,7 @@
           "base": ""
         },
         {
-          "netto": 0,
+          "netto": 100,
           "briefing": "2026-10-23",
           "langs": {
             "NL": {
@@ -423,7 +423,7 @@
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "-",
               "review": "",
               "compliance": false
             },
@@ -450,7 +450,7 @@
           "base": ""
         },
         {
-          "netto": 0,
+          "netto": 60,
           "briefing": "Week van 21-dec",
           "langs": {
             "NL": {
@@ -458,7 +458,7 @@
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "2026-01-05",
               "review": "",
               "compliance": false
             },
@@ -485,15 +485,15 @@
           "base": ""
         },
         {
-          "netto": 0,
+          "netto": 60,
           "briefing": "2026-11-20",
           "langs": {
             "NL": {
-              "pct": 0,
+              "pct": 60,
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "2026-12-10",
               "review": "",
               "compliance": false
             },
@@ -520,7 +520,7 @@
           "base": ""
         },
         {
-          "netto": 0,
+          "netto": 60,
           "briefing": "Week van 4-jan",
           "langs": {
             "NL": {
@@ -528,7 +528,7 @@
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "2026-01-08",
               "review": "",
               "compliance": false
             },
@@ -555,7 +555,7 @@
           "base": ""
         },
         {
-          "netto": 0,
+          "netto": 60,
           "briefing": "Week van 14-dec",
           "langs": {
             "NL": {
@@ -563,7 +563,7 @@
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "2026-12-23",
               "review": "",
               "compliance": false
             },
@@ -590,7 +590,7 @@
           "base": ""
         },
         {
-          "netto": 0,
+          "netto": 60,
           "briefing": "Week van 4-jan",
           "langs": {
             "NL": {
@@ -598,7 +598,7 @@
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "2026-12-08",
               "review": "",
               "compliance": false
             },
@@ -625,7 +625,7 @@
           "base": ""
         },
         {
-          "netto": 0,
+          "netto": 60,
           "briefing": "Week van 11-jan",
           "langs": {
             "NL": {
@@ -633,7 +633,7 @@
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "2026-01-15",
               "review": "",
               "compliance": false
             },
@@ -660,7 +660,7 @@
           "base": ""
         },
         {
-          "netto": 0,
+          "netto": 60,
           "briefing": "Week van 11-jan",
           "langs": {
             "NL": {
@@ -668,7 +668,7 @@
               "fb1": 0,
               "fb2": 0,
               "final": false,
-              "delivery": "",
+              "delivery": "2026-01-15",
               "review": "",
               "compliance": false
             },
@@ -701,9 +701,9 @@
       "briefing": "",
       "langs": {
         "NL": {
-          "pct": 0,
-          "fb1": 0,
-          "fb2": 0,
+          "pct": 100,
+          "fb1": 100,
+          "fb2": 100,
           "final": false,
           "delivery": "",
           "review": "",
@@ -739,8 +739,8 @@
       "briefing": "",
       "langs": {
         "NL": {
-          "pct": 0,
-          "fb1": 0,
+          "pct": 100,
+          "fb1": 100,
           "fb2": 0,
           "final": false,
           "delivery": "",
@@ -768,7 +768,7 @@
       },
       "name": "Library",
       "bruto": 32,
-      "design": 0,
+      "design": 3,
       "base": "NL",
       "subs": []
     }
