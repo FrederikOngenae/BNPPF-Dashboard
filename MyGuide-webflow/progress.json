@@ -489,20 +489,20 @@
           "briefing": "2026-11-20",
           "langs": {
             "NL": {
-              "pct": 60,
-              "fb1": 0,
-              "fb2": 0,
-              "final": false,
-              "delivery": "2026-12-10",
-              "review": "",
-              "compliance": false
-            },
-            "FR": {
               "pct": 0,
               "fb1": 0,
               "fb2": 0,
               "final": false,
               "delivery": "",
+              "review": "",
+              "compliance": false
+            },
+            "FR": {
+              "pct": 60,
+              "fb1": 0,
+              "fb2": 0,
+              "final": false,
+              "delivery": "2026-12-10",
               "review": "",
               "compliance": false
             },
@@ -517,7 +517,7 @@
             }
           },
           "label": "Hoe financier ik de groei van mijn activiteit",
-          "base": ""
+          "base": "FR"
         },
         {
           "netto": 60,
