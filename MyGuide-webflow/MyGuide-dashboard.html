@@ -21,6 +21,7 @@
     --ring:#004c45;            /* 100% complete ring */
     --review:#fab219;          /* feedback in review */
     --valid:#004c45; --valid-ink:#ffffff;
+    --late:#d03b3b;            /* date passed, not finished */
     --sage:#9aaf9f; --steel:#5c899e; --taupe:#8a7a70;
     --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
     --radius:10px;
@@ -37,6 +38,7 @@
     --ring:#4cc0af;
     --review:#fab219;
     --valid:#4cc0af; --valid-ink:#062723;
+    --late:#e66767;
     --sage:#9aaf9f; --steel:#7ea9bd; --taupe:#a8968a;
     --shadow:none;
   }
@@ -173,8 +175,8 @@
        border-radius:5px;border:1px solid var(--axis);color:transparent;font-size:11px;font-weight:700}
   .chk.on{background:var(--valid);border-color:var(--valid);color:var(--valid-ink)}
   .dt{font-size:11.5px;color:var(--ink-2);white-space:nowrap}
-  .dt.soon{color:var(--review);font-weight:650}
-  .dt.past{color:var(--fill);font-weight:650}
+  .dt.done{color:var(--fill);font-weight:650}
+  .dt.late{color:var(--late);font-weight:650}
   .dash{color:var(--muted)}
 
   /* ---------- deadlines ---------- */
@@ -1088,6 +1090,8 @@
       <div class="lg"><span class="swatch" style="background:var(--fill)"></span> % klaar (10 zones = 10% each)</div>
       <div class="lg"><span class="swatch" style="background:var(--brand-2)"></span> feedback round processed</div>
       <div class="lg"><span class="dp" style="display:inline-flex"><span class="dpstep on">D</span><span class="dpstep on">S</span><span class="dpstep">A</span></span> design proposal: draft → submitted → approved</div>
+      <div class="lg"><span class="dt late">05 Dec 2026</span> date passed, not finished</div>
+      <div class="lg"><span class="dt done">05 Dec 2026</span> date passed, delivered</div>
     </div>
   </section>
 
@@ -1159,7 +1163,12 @@
   var PARAMS  = new URLSearchParams(location.search);
   var INFRAME = (function(){ try{ return window.parent!==window; }catch(e){ return true; } })();
   var EMBED   = PARAMS.get('embed')==='1' || (PARAMS.get('embed')!=='0' && INFRAME);
-  var DATAURL = PARAMS.get('data') || (EMBED ? 'progress.json' : null);
+  /* Always look for progress.json next to the page. It is the live data, and
+     opening the dashboard at its own URL has to show the same figures as the
+     Webflow embed — tying the fetch to embed mode meant the canonical URL
+     silently served the figures baked into the file instead. ?data=<url>
+     points somewhere else; ?data= on its own turns the fetch off. */
+  var DATAURL = PARAMS.has('data') ? (PARAMS.get('data') || null) : 'progress.json';
   if(EMBED) document.documentElement.classList.add('embed');
 
   /* ---------------- model helpers ----------------
@@ -1266,14 +1275,19 @@
     return null;
   }
   function isWeek(v){ return /\bw(ee)?k\b/i.test(String(v==null?'':v)); }
-  function dateCell(v){
+  function startOfDay(d){ return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
+  /* A date that has passed means one of two things, and they are opposites:
+     finished on time, or late. Colour follows the work, not just the calendar —
+     `done` is whether the thing this date belongs to has reached 100%. A date
+     still ahead of us is simply grey; nothing is read into it.               */
+  function dateCell(v,done){
     if(v===undefined||v===null||v==='') return '<span class="dash">&mdash;</span>';
     var d=parseDate(v), txt=String(v);
     if(d){
       txt=(isWeek(v)?'wk ':'')+d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
-      var days=Math.round((d-new Date())/86400000);
-      if(days<0)  return '<span class="dt past">'+txt+'</span>';
-      if(days<=14) return '<span class="dt soon">'+txt+'</span>';
+      if(startOfDay(d) < startOfDay(new Date()))
+        return '<span class="dt '+(done?'done':'late')+'" title="'+
+               (done?'delivered':'date has passed and this is not at 100%')+'">'+txt+'</span>';
     }
     return '<span class="dt">'+txt+'</span>';
   }
@@ -1367,8 +1381,8 @@
       '<td>'+fbCell(v.fb2)+'</td>'+
       '<td class="c">'+chk(v.final)+'</td>'+
       '<td></td>'+
-      '<td>'+dateCell(v.delivery)+'</td>'+
-      '<td>'+dateCell(v.review)+'</td>'+
+      '<td>'+dateCell(v.delivery,pct(v.pct)>=100)+'</td>'+
+      '<td>'+dateCell(v.review,pct(v.pct)>=100)+'</td>'+
       '<td class="c">'+chk(v.compliance)+'</td>';
     return t;
   }
@@ -1389,7 +1403,7 @@
         '<td>'+zones(p)+'</td>'+
         '<td colspan="2" class="basenote">base '+esc(base)+'</td>'+
         '<td></td>'+
-        '<td>'+dateCell(m.briefing)+'</td>'+
+        '<td>'+dateCell(m.briefing,p>=100)+'</td>'+
         '<td colspan="3"></td>';
       tb.appendChild(tr);
       var LA=activeLangs();
@@ -1403,7 +1417,7 @@
           '<td></td>'+
           '<td>'+zones(dp)+'</td>'+
           '<td colspan="3"></td>'+
-          '<td>'+dateCell(r.briefing)+'</td>'+
+          '<td>'+dateCell(r.briefing,dp>=100)+'</td>'+
           '<td colspan="3"></td>';
         tb.appendChild(t);
         LA.forEach(function(L){ tb.appendChild(langRow(d,L,baseOf(r,m))); });
@@ -1446,7 +1460,7 @@
     }
     rows.forEach(function(r){
       var tr=document.createElement('tr');
-      tr.innerHTML='<td>'+dateCell(r.raw)+'</td>'+
+      tr.innerHTML='<td>'+dateCell(r.raw,r.pct>=100)+'</td>'+
         '<td><span class="pill '+r.cls+'">'+r.kind+'</span>'+
           (r.lang?' <span class="langtag">'+r.lang+'</span>':'')+'</td>'+
         '<td>'+esc(r.who)+'</td>'+
@@ -1895,8 +1909,10 @@
       .then(function(o){ if(adopt(o)){ renderAll();
         document.getElementById('srcNote').textContent=
           'Figures loaded from '+DATAURL+' · last updated '+DATA.updated+'.'; } })
-      .catch(function(){ if(EMBED) document.getElementById('srcNote').textContent=
-        'Figures baked into this page · last updated '+DATA.updated+'.'; })
+      .catch(function(){ document.getElementById('srcNote').textContent=
+        'Could not read '+DATAURL+' — showing the figures baked into this file, '
+        +'last updated '+DATA.updated+'. That is normal when the file is opened '
+        +'straight from disk rather than over the web.'; })
       .then(reportHeight);
   }
   var lastH=0;
