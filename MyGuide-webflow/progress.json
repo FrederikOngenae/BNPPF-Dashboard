@@ -1,7 +1,7 @@
 {
   "project": "MyGuide",
   "updated": "2026-12-08",
-  "locked": false,
+  "locked": true,
   "slideWeighting": true,
   "designProposalSlides": 20,
   "baseWeight": 2,
