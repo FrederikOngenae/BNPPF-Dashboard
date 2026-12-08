@@ -1,7 +1,7 @@
 {
   "project": "MyGuide",
   "updated": "2026-12-08",
-  "locked": false,
+  "locked": true,
   "slideWeighting": true,
   "designProposalSlides": 20,
   "baseWeight": 2,
@@ -18,11 +18,7 @@
   ],
   "modules": [
     {
-      "name": "Welcome to Private Banking",
-      "bruto": 100,
       "netto": 0,
-      "design": 0,
-      "base": "NL",
       "briefing": "Week van 7-dec",
       "langs": {
         "NL": {
@@ -53,14 +49,14 @@
           "compliance": false
         }
       },
+      "name": "Welcome to Private Banking",
+      "bruto": 100,
+      "design": 0,
+      "base": "NL",
       "subs": []
     },
     {
-      "name": "Advies op maat basis (AOM)",
-      "bruto": 60,
       "netto": 0,
-      "design": 0,
-      "base": "NL",
       "briefing": "06/08/2026",
       "langs": {
         "NL": {
@@ -91,14 +87,14 @@
           "compliance": false
         }
       },
+      "name": "Advies op maat basis (AOM)",
+      "bruto": 60,
+      "design": 0,
+      "base": "NL",
       "subs": []
     },
     {
-      "name": "AOM - Client Key Questions Private",
-      "bruto": 350,
       "netto": 0,
-      "design": 0,
-      "base": "NL",
       "briefing": "",
       "langs": {
         "NL": {
@@ -129,9 +125,12 @@
           "compliance": false
         }
       },
+      "name": "AOM - Client Key Questions Private",
+      "bruto": 350,
+      "design": 0,
+      "base": "NL",
       "subs": [
         {
-          "label": "Hoe behoud ik mijn levensstandaard",
           "netto": 0,
           "briefing": "Week van 7-dec",
           "langs": {
@@ -162,10 +161,10 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe behoud ik mijn levensstandaard"
         },
         {
-          "label": "Hoe draag ik mijn vermogen over",
           "netto": 0,
           "briefing": "23-Oct",
           "langs": {
@@ -196,10 +195,10 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe draag ik mijn vermogen over"
         },
         {
-          "label": "Hoe organiseer ik mijn dagelijkse werking",
           "netto": 0,
           "briefing": "",
           "langs": {
@@ -230,10 +229,10 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe organiseer ik mijn dagelijkse werking"
         },
         {
-          "label": "Hoe organiseer ik mijn beleggingsportefeuille",
           "netto": 0,
           "briefing": "Week van 7-dec",
           "langs": {
@@ -264,10 +263,10 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe organiseer ik mijn beleggingsportefeuille"
         },
         {
-          "label": "Hoe financier ik",
           "netto": 0,
           "briefing": "Week van 14-dec",
           "langs": {
@@ -298,10 +297,10 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe financier ik"
         },
         {
-          "label": "Hoe bescherm ik",
           "netto": 0,
           "briefing": "",
           "langs": {
@@ -332,16 +331,13 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe bescherm ik"
         }
       ]
     },
     {
-      "name": "AOM - Client Key Questions Professional",
-      "bruto": 550,
       "netto": 0,
-      "design": 0,
-      "base": "NL",
       "briefing": "",
       "langs": {
         "NL": {
@@ -372,9 +368,12 @@
           "compliance": false
         }
       },
+      "name": "AOM - Client Key Questions Professional",
+      "bruto": 550,
+      "design": 0,
+      "base": "NL",
       "subs": [
         {
-          "label": "Hoe behoud ik mijn levensstandaard",
           "netto": 0,
           "briefing": "Week van 7-dec",
           "langs": {
@@ -405,10 +404,10 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe behoud ik mijn levensstandaard"
         },
         {
-          "label": "Hoe draag ik mijn vermogen over",
           "netto": 0,
           "briefing": "23-Oct",
           "langs": {
@@ -439,10 +438,10 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe draag ik mijn vermogen over"
         },
         {
-          "label": "Hoe organiseer ik mijn dagelijkse werking",
           "netto": 0,
           "briefing": "",
           "langs": {
@@ -473,10 +472,10 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe organiseer ik mijn dagelijkse werking"
         },
         {
-          "label": "Hoe financier ik de groei van mijn activiteit",
           "netto": 0,
           "briefing": "20-Nov",
           "langs": {
@@ -507,10 +506,10 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe financier ik de groei van mijn activiteit"
         },
         {
-          "label": "Hoe organiseer ik mijn beleggingsportefeuille",
           "netto": 0,
           "briefing": "",
           "langs": {
@@ -541,10 +540,10 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe organiseer ik mijn beleggingsportefeuille"
         },
         {
-          "label": "Hoe financier ik",
           "netto": 0,
           "briefing": "",
           "langs": {
@@ -575,10 +574,10 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe financier ik"
         },
         {
-          "label": "Hoe bescherm ik",
           "netto": 0,
           "briefing": "",
           "langs": {
@@ -609,10 +608,10 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe bescherm ik"
         },
         {
-          "label": "Hoe start ik als ondernemer",
           "netto": 0,
           "briefing": "",
           "langs": {
@@ -643,10 +642,10 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe start ik als ondernemer"
         },
         {
-          "label": "Hoe pluk ik de vruchten van mijn activiteit",
           "netto": 0,
           "briefing": "",
           "langs": {
@@ -677,16 +676,13 @@
               "review": "",
               "compliance": false
             }
-          }
+          },
+          "label": "Hoe pluk ik de vruchten van mijn activiteit"
         }
       ]
     },
     {
-      "name": "MyDebrief",
-      "bruto": 456,
       "netto": 0,
-      "design": 0,
-      "base": "NL",
       "briefing": "",
       "langs": {
         "NL": {
@@ -717,14 +713,14 @@
           "compliance": false
         }
       },
+      "name": "MyDebrief",
+      "bruto": 456,
+      "design": 0,
+      "base": "NL",
       "subs": []
     },
     {
-      "name": "Library",
-      "bruto": 32,
       "netto": 0,
-      "design": 0,
-      "base": "NL",
       "briefing": "",
       "langs": {
         "NL": {
@@ -755,6 +751,10 @@
           "compliance": false
         }
       },
+      "name": "Library",
+      "bruto": 32,
+      "design": 0,
+      "base": "NL",
       "subs": []
     }
   ]
