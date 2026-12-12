@@ -1,6 +1,6 @@
 {
   "project": "MyGuide",
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "locked": true,
   "slideWeighting": true,
   "designProposalSlides": 20,
@@ -19,10 +19,10 @@
   "modules": [
     {
       "netto": 100,
-      "briefing": "Week van 7-dec",
+      "briefing": "2026-12-09",
       "langs": {
         "NL": {
-          "pct": 0,
+          "pct": 5,
           "fb1": 0,
           "fb2": 0,
           "final": false,
@@ -498,7 +498,7 @@
               "compliance": false
             },
             "FR": {
-              "pct": 60,
+              "pct": 100,
               "fb1": 0,
               "fb2": 0,
               "final": false,
